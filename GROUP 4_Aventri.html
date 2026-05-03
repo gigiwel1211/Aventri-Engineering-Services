@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aventri Engineering Services – CMIS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --primary: #14213D;
+  --secondary: #6C757D;
+  --accent: #00B4D8;
+  --accent-light: rgba(0,180,216,0.12);
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --text: #1F2937;
+  --text-light: #6B7280;
+  --border: #E5E7EB;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --success: #10B981;
+  --sidebar-w: 260px;
+  --header-h: 64px;
+  --radius: 12px;
+  --shadow: 0 2px 16px rgba(20,33,61,0.08);
+  --shadow-hover: 0 8px 32px rgba(0,180,216,0.15);
+  --transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:var(--accent); }
+
+/* ===== LOGIN PAGE ===== */
+#login-page {
+  position:fixed; inset:0; z-index:9999;
+  display:flex; align-items:stretch;
+  background:var(--primary);
+}
+.login-left {
+  flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  background: linear-gradient(135deg, #0a1628 0%, #14213D 50%, #0e3a5c 100%);
+  position:relative; overflow:hidden; padding:48px;
+}
+.login-left::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(0,180,216,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,180,216,0.06) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+.login-left .brand-logo {
+  position:relative; z-index:1; text-align:center;
+}
+.logo-icon-wrap {
+  width:90px; height:90px; border-radius:22px;
+  background:linear-gradient(135deg,var(--accent),#0077a8);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 20px; font-size:40px; color:#fff;
+  box-shadow:0 8px 32px rgba(0,180,216,0.35);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.brand-logo h1 { color:#fff; font-size:1.7rem; font-weight:700; letter-spacing:-0.5px; }
+.brand-logo p { color:rgba(255,255,255,0.5); font-size:0.8rem; margin-top:4px; }
+.login-tagline {
+  position:relative; z-index:1; margin-top:48px; text-align:center;
+}
+.login-tagline h2 { color:#fff; font-size:1.4rem; font-weight:600; line-height:1.4; }
+.login-tagline p { color:rgba(255,255,255,0.5); font-size:0.85rem; margin-top:10px; max-width:300px; }
+.login-decor {
+  position:absolute; bottom:-60px; right:-60px;
+  width:300px; height:300px; border-radius:50%;
+  border:2px solid rgba(0,180,216,0.15);
+  pointer-events:none;
+}
+.login-decor::before {
+  content:''; position:absolute; inset:30px;
+  border-radius:50%; border:2px solid rgba(0,180,216,0.1);
+}
+
+.login-right {
+  width:460px; display:flex; align-items:center; justify-content:center;
+  background:#fff; padding:48px 40px;
+}
+.login-form-wrap { width:100%; max-width:380px; }
+.login-form-wrap h2 { font-size:1.6rem; font-weight:700; color:var(--primary); margin-bottom:6px; }
+.login-form-wrap p { color:var(--text-light); font-size:0.85rem; margin-bottom:32px; }
+.form-group { margin-bottom:20px; }
+.form-group label { display:block; font-size:0.8rem; font-weight:600; color:var(--text); margin-bottom:8px; }
+.input-wrap { position:relative; }
+.input-wrap i.field-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--secondary); font-size:0.9rem; }
+.input-wrap input {
+  width:100%; padding:12px 44px 12px 40px;
+  border:1.5px solid var(--border); border-radius:10px;
+  font-family:'Poppins',sans-serif; font-size:0.9rem; color:var(--text);
+  background:#F8FAFC; transition:var(--transition); outline:none;
+}
+.input-wrap input:focus { border-color:var(--accent); background:#fff; box-shadow:0 0 0 3px var(--accent-light); }
+.toggle-pw {
+  position:absolute; right:14px; top:50%; transform:translateY(-50%);
+  cursor:pointer; color:var(--secondary); font-size:0.9rem; transition:color var(--transition);
+}
+.toggle-pw:hover { color:var(--accent); }
+.login-options { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.remember-me { display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--text-light); cursor:pointer; }
+.remember-me input[type=checkbox] { accent-color:var(--accent); }
+.forgot-link { font-size:0.8rem; color:var(--accent); text-decoration:none; font-weight:500; }
+.forgot-link:hover { text-decoration:underline; }
+.btn-login {
+  width:100%; padding:13px; border:none; border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),#0077a8);
+  color:#fff; font-family:'Poppins',sans-serif; font-size:0.95rem; font-weight:600;
+  cursor:pointer; transition:var(--transition);
+  box-shadow:0 4px 16px rgba(0,180,216,0.35); letter-spacing:0.3px;
+}
+.btn-login:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,180,216,0.45); }
+.btn-login:active { transform:translateY(0); }
+.demo-accounts { margin-top:28px; padding:16px; background:var(--bg); border-radius:10px; border:1px solid var(--border); }
+.demo-accounts p { font-size:0.75rem; color:var(--text-light); font-weight:600; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px; }
+.demo-list { display:flex; flex-direction:column; gap:6px; }
+.demo-item {
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:0.75rem; padding:6px 10px; border-radius:6px;
+  background:#fff; border:1px solid var(--border); cursor:pointer; transition:var(--transition);
+  gap:8px; flex-wrap:wrap;
+}
+.demo-item:hover { border-color:var(--accent); background:var(--accent-light); }
+.demo-item .role-badge {
+  font-size:0.68rem; padding:2px 8px; border-radius:20px;
+  background:var(--accent-light); color:var(--accent); font-weight:600;
+}
+.login-error {
+  display:none; padding:10px 14px; background:#FEF2F2;
+  border:1px solid #FECACA; border-radius:8px; color:var(--danger);
+  font-size:0.8rem; margin-bottom:16px; align-items:center; gap:8px;
+}
+
+/* ===== MAIN APP ===== */
+#main-app { display:none; flex-direction:column; min-height:100vh; }
+
+/* ===== HEADER ===== */
+.header {
+  position:fixed; top:0; left:0; right:0; height:var(--header-h); z-index:100;
+  background:rgba(255,255,255,0.95); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; padding:0 20px 0 0;
+  box-shadow:0 1px 12px rgba(20,33,61,0.06);
+}
+.header-brand {
+  width:var(--sidebar-w); display:flex; align-items:center; gap:12px;
+  padding:0 20px; flex-shrink:0;
+}
+.header-logo {
+  width:38px; height:38px; border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),#0077a8);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:16px; flex-shrink:0;
+}
+.brand-text h1 { font-size:0.85rem; font-weight:700; color:var(--primary); line-height:1.2; }
+.brand-text p { font-size:0.65rem; color:var(--text-light); }
+.header-actions { display:flex; align-items:center; gap:12px; margin-left:auto; }
+.sidebar-toggle {
+  width:36px; height:36px; border-radius:8px; border:none;
+  background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  color:var(--text-light); transition:var(--transition); font-size:1rem;
+}
+.sidebar-toggle:hover { background:var(--bg); color:var(--accent); }
+.search-bar {
+  display:flex; align-items:center; gap:10px;
+  background:var(--bg); border:1px solid var(--border); border-radius:8px;
+  padding:8px 14px; min-width:240px; transition:var(--transition);
+}
+.search-bar:focus-within { border-color:var(--accent); background:#fff; }
+.search-bar input { border:none; background:transparent; font-family:'Poppins',sans-serif; font-size:0.83rem; color:var(--text); outline:none; width:100%; }
+.search-bar i { color:var(--text-light); font-size:0.85rem; }
+.notif-btn {
+  position:relative; width:38px; height:38px; border-radius:8px;
+  background:var(--bg); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:var(--text-light); transition:var(--transition); font-size:1rem;
+}
+.notif-btn:hover { border-color:var(--accent); color:var(--accent); }
+.notif-badge {
+  position:absolute; top:6px; right:6px; width:8px; height:8px;
+  background:var(--danger); border-radius:50%; border:1.5px solid #fff;
+}
+.profile-btn {
+  display:flex; align-items:center; gap:10px; cursor:pointer;
+  padding:6px 12px 6px 6px; border-radius:10px;
+  border:1px solid var(--border); background:var(--bg);
+  transition:var(--transition); position:relative;
+}
+.profile-btn:hover { border-color:var(--accent); background:#fff; }
+.profile-avatar {
+  width:32px; height:32px; border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),#0077a8);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:0.8rem; font-weight:700;
+}
+.profile-info { line-height:1.2; }
+.profile-info .p-name { font-size:0.8rem; font-weight:600; color:var(--text); }
+.profile-info .p-role { font-size:0.68rem; color:var(--text-light); }
+.profile-dropdown {
+  position:absolute; top:calc(100% + 8px); right:0; min-width:180px;
+  background:#fff; border:1px solid var(--border); border-radius:10px;
+  box-shadow:var(--shadow); padding:6px; display:none; z-index:200;
+}
+.profile-dropdown.show { display:block; animation:fadeDown 0.2s ease; }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+.pd-item {
+  display:flex; align-items:center; gap:10px; padding:9px 12px;
+  border-radius:7px; font-size:0.82rem; color:var(--text); cursor:pointer;
+  transition:var(--transition);
+}
+.pd-item:hover { background:var(--bg); color:var(--accent); }
+.pd-item i { width:16px; color:var(--text-light); }
+.pd-item:hover i { color:var(--accent); }
+.pd-divider { height:1px; background:var(--border); margin:4px 0; }
+
+/* Notification Dropdown */
+.notif-dropdown {
+  position:absolute; top:calc(100% + 8px); right:0; width:320px;
+  background:#fff; border:1px solid var(--border); border-radius:12px;
+  box-shadow:0 8px 32px rgba(20,33,61,0.12); display:none; z-index:200;
+  overflow:hidden;
+}
+.notif-dropdown.show { display:block; animation:fadeDown 0.2s ease; }
+.notif-header { padding:14px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.notif-header span { font-size:0.85rem; font-weight:600; color:var(--text); }
+.notif-header a { font-size:0.75rem; color:var(--accent); }
+.notif-item { padding:12px 16px; border-bottom:1px solid var(--border); display:flex; gap:12px; align-items:flex-start; cursor:pointer; transition:background var(--transition); }
+.notif-item:hover { background:var(--bg); }
+.notif-icon { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; }
+.notif-icon.warn { background:#FEF3C7; color:#D97706; }
+.notif-icon.info { background:var(--accent-light); color:var(--accent); }
+.notif-icon.danger { background:#FEE2E2; color:var(--danger); }
+.notif-item p { font-size:0.78rem; color:var(--text); line-height:1.4; }
+.notif-item span { font-size:0.7rem; color:var(--text-light); margin-top:3px; display:block; }
+.notif-pos { position:relative; }
+
+/* ===== LAYOUT ===== */
+.app-layout { display:flex; margin-top:var(--header-h); min-height:calc(100vh - var(--header-h)); }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width:var(--sidebar-w); background:#fff; border-right:1px solid var(--border);
+  position:fixed; top:var(--header-h); bottom:0; left:0; overflow-y:auto;
+  transition:width var(--transition); z-index:90;
+  display:flex; flex-direction:column;
+}
+.sidebar.collapsed { width:64px; }
+.sidebar-section { padding:16px 10px 6px; }
+.sidebar-section-label {
+  font-size:0.65rem; font-weight:700; color:var(--text-light);
+  text-transform:uppercase; letter-spacing:1px; padding:0 8px; margin-bottom:6px;
+  white-space:nowrap; overflow:hidden; transition:opacity var(--transition);
+}
+.sidebar.collapsed .sidebar-section-label { opacity:0; }
+.nav-item {
+  display:flex; align-items:center; gap:12px; padding:9px 10px;
+  border-radius:9px; cursor:pointer; transition:var(--transition);
+  color:var(--text-light); font-size:0.83rem; font-weight:500;
+  white-space:nowrap; overflow:hidden; margin-bottom:2px;
+  position:relative;
+}
+.nav-item i { width:20px; text-align:center; font-size:0.9rem; flex-shrink:0; }
+.nav-item:hover { background:var(--accent-light); color:var(--accent); }
+.nav-item.active { background:var(--accent-light); color:var(--accent); font-weight:600; }
+.nav-item.active::before {
+  content:''; position:absolute; left:0; top:20%; bottom:20%;
+  width:3px; border-radius:0 3px 3px 0; background:var(--accent);
+}
+.sidebar.collapsed .nav-item span { opacity:0; width:0; }
+.sidebar-bottom { margin-top:auto; padding:10px; border-top:1px solid var(--border); }
+.nav-logout { color:var(--danger) !important; }
+.nav-logout:hover { background:#FEE2E2 !important; color:var(--danger) !important; }
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  margin-left:var(--sidebar-w); flex:1; padding:28px;
+  transition:margin-left var(--transition); overflow-x:hidden;
+}
+.sidebar.collapsed + .main-content { margin-left:64px; }
+
+/* ===== SECTIONS ===== */
+.section { display:none; }
+.section.active { display:block; animation:sectionIn 0.3s ease; }
+@keyframes sectionIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== PAGE HEADER ===== */
+.page-header { margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.page-header h2 { font-size:1.35rem; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:10px; }
+.page-header h2 i { color:var(--accent); font-size:1.1rem; }
+.page-header p { font-size:0.8rem; color:var(--text-light); margin-top:3px; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display:inline-flex; align-items:center; gap:8px; padding:9px 18px;
+  border-radius:8px; font-family:'Poppins',sans-serif; font-size:0.82rem; font-weight:600;
+  cursor:pointer; border:none; transition:var(--transition); text-decoration:none;
+}
+.btn-primary { background:linear-gradient(135deg,var(--accent),#0077a8); color:#fff; box-shadow:0 2px 10px rgba(0,180,216,0.3); }
+.btn-primary:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(0,180,216,0.4); }
+.btn-outline { background:transparent; border:1.5px solid var(--border); color:var(--text); }
+.btn-outline:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-light); }
+.btn-danger { background:var(--danger); color:#fff; }
+.btn-danger:hover { background:#DC2626; transform:translateY(-1px); }
+.btn-sm { padding:6px 12px; font-size:0.75rem; }
+.btn-success { background:var(--success); color:#fff; }
+
+/* ===== KPI CARDS ===== */
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-bottom:24px; }
+.kpi-card {
+  background:var(--card); border-radius:var(--radius); padding:20px;
+  border:1px solid var(--border); box-shadow:var(--shadow);
+  display:flex; align-items:flex-start; gap:14px;
+  transition:var(--transition); cursor:default; position:relative; overflow:hidden;
+}
+.kpi-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:var(--kpi-color,var(--accent));
+}
+.kpi-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-hover); }
+.kpi-icon {
+  width:46px; height:46px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  background:var(--kpi-light,var(--accent-light)); color:var(--kpi-color,var(--accent));
+}
+.kpi-info { flex:1; min-width:0; }
+.kpi-value { font-size:1.6rem; font-weight:800; color:var(--primary); line-height:1; }
+.kpi-label { font-size:0.73rem; color:var(--text-light); margin-top:4px; font-weight:500; }
+.kpi-change { font-size:0.7rem; margin-top:8px; display:flex; align-items:center; gap:4px; font-weight:600; }
+.kpi-change.up { color:var(--success); }
+.kpi-change.down { color:var(--danger); }
+
+/* ===== GRID LAYOUTS ===== */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-bottom:24px; }
+
+/* ===== CARDS ===== */
+.card {
+  background:var(--card); border-radius:var(--radius); padding:22px;
+  border:1px solid var(--border); box-shadow:var(--shadow);
+}
+.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.card-title { font-size:0.92rem; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:8px; }
+.card-title i { color:var(--accent); }
+
+/* ===== TABLE ===== */
+.table-wrap { overflow-x:auto; border-radius:8px; border:1px solid var(--border); }
+table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+thead th { background:#F1F5F9; padding:11px 14px; text-align:left; font-weight:600; color:var(--text); font-size:0.78rem; border-bottom:1px solid var(--border); white-space:nowrap; }
+tbody td { padding:11px 14px; border-bottom:1px solid var(--border); color:var(--text); vertical-align:middle; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:#F8FAFC; }
+
+/* ===== BADGES ===== */
+.badge {
+  display:inline-flex; align-items:center; padding:3px 10px;
+  border-radius:20px; font-size:0.7rem; font-weight:600; white-space:nowrap;
+}
+.badge-success { background:#D1FAE5; color:#065F46; }
+.badge-warning { background:#FEF3C7; color:#92400E; }
+.badge-danger { background:#FEE2E2; color:#991B1B; }
+.badge-info { background:var(--accent-light); color:#0077a8; }
+.badge-gray { background:#F1F5F9; color:var(--secondary); }
+.badge-primary { background:#EEF2FF; color:#3730A3; }
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar { height:6px; background:#E5E7EB; border-radius:3px; overflow:hidden; }
+.progress-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--accent),#0077a8); transition:width 0.8s ease; }
+
+/* ===== FORMS ===== */
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-group2 { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+.form-group2 label { font-size:0.78rem; font-weight:600; color:var(--text); }
+.form-control {
+  width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px;
+  font-family:'Poppins',sans-serif; font-size:0.83rem; color:var(--text);
+  background:var(--bg); transition:var(--transition); outline:none;
+}
+.form-control:focus { border-color:var(--accent); background:#fff; box-shadow:0 0 0 3px var(--accent-light); }
+select.form-control { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; }
+textarea.form-control { resize:vertical; min-height:80px; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(20,33,61,0.45); z-index:500;
+  display:none; align-items:center; justify-content:center; backdrop-filter:blur(4px);
+}
+.modal-overlay.show { display:flex; animation:fadeIn 0.2s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal {
+  background:#fff; border-radius:16px; width:90%; max-width:600px; max-height:90vh;
+  overflow-y:auto; padding:28px; box-shadow:0 20px 60px rgba(20,33,61,0.2);
+  animation:modalIn 0.3s ease;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+.modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+.modal-header h3 { font-size:1.05rem; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:8px; }
+.modal-header h3 i { color:var(--accent); }
+.modal-close { width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-light); transition:var(--transition); font-size:0.9rem; }
+.modal-close:hover { border-color:var(--danger); color:var(--danger); }
+.modal-footer { display:flex; gap:10px; justify-content:flex-end; margin-top:22px; padding-top:16px; border-top:1px solid var(--border); }
+
+/* ===== FILTER BAR ===== */
+.filter-bar { display:flex; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+.filter-bar input, .filter-bar select { padding:8px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Poppins',sans-serif; font-size:0.8rem; color:var(--text); background:var(--bg); outline:none; transition:var(--transition); }
+.filter-bar input:focus, .filter-bar select:focus { border-color:var(--accent); background:#fff; }
+
+/* ===== GANTT CHART ===== */
+.gantt-container { overflow-x:auto; border-radius:10px; border:1px solid var(--border); }
+.gantt-header { display:grid; background:#F1F5F9; border-bottom:1px solid var(--border); }
+.gantt-row { display:grid; border-bottom:1px solid var(--border); align-items:center; }
+.gantt-row:last-child { border-bottom:none; }
+.gantt-row:hover { background:#F8FAFC; }
+.gantt-task-col { padding:10px 14px; font-size:0.8rem; font-weight:500; color:var(--text); border-right:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+.gantt-bar-col { padding:6px 8px; position:relative; height:44px; display:flex; align-items:center; }
+.gantt-bar {
+  position:absolute; height:24px; border-radius:4px; cursor:pointer;
+  display:flex; align-items:center; padding:0 8px; font-size:0.68rem; font-weight:600;
+  color:#fff; white-space:nowrap; overflow:hidden; transition:var(--transition);
+}
+.gantt-bar:hover { opacity:0.85; transform:scaleY(1.1); }
+.gantt-bar.not-started { background:#94A3B8; }
+.gantt-bar.ongoing { background:var(--accent); }
+.gantt-bar.delayed { background:var(--danger); }
+.gantt-bar.completed { background:var(--success); }
+.gantt-week-header { padding:8px 14px; font-size:0.72rem; font-weight:700; color:var(--text-light); text-align:center; border-right:1px solid var(--border); }
+.gantt-legend { display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:0.75rem; color:var(--text-light); }
+.legend-dot { width:12px; height:12px; border-radius:3px; }
+
+/* ===== ATTENDANCE GRID ===== */
+.attendance-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
+.att-card { background:var(--bg); border-radius:10px; padding:14px; border:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+.att-avatar { width:38px; height:38px; border-radius:9px; background:linear-gradient(135deg,var(--accent),#0077a8); display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.85rem; font-weight:700; flex-shrink:0; }
+.att-info { flex:1; min-width:0; }
+.att-name { font-size:0.78rem; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.att-status { font-size:0.68rem; margin-top:2px; font-weight:600; }
+.att-status.present { color:var(--success); }
+.att-status.absent { color:var(--danger); }
+.att-status.late { color:var(--warning); }
+
+/* ===== CHART WRAPPER ===== */
+.chart-wrap { position:relative; height:220px; }
+
+/* ===== FILE MANAGER ===== */
+.file-type-icon { width:32px; height:32px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:0.85rem; }
+.file-type-icon.pdf { background:#FEE2E2; color:#DC2626; }
+.file-type-icon.img { background:#D1FAE5; color:#059669; }
+.file-type-icon.doc { background:#DBEAFE; color:#1D4ED8; }
+.file-type-icon.dwg { background:#EDE9FE; color:#7C3AED; }
+.file-type-icon.xlsx { background:#D1FAE5; color:#065F46; }
+
+/* ===== EMPTY STATE ===== */
+.empty-state { text-align:center; padding:48px 24px; }
+.empty-state i { font-size:2.5rem; color:var(--border); margin-bottom:12px; display:block; }
+.empty-state p { color:var(--text-light); font-size:0.85rem; }
+
+/* ===== STAT ROW ===== */
+.stat-row { display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); }
+.stat-row:last-child { border-bottom:none; }
+.stat-label { font-size:0.8rem; color:var(--text-light); display:flex; align-items:center; gap:8px; }
+.stat-label i { width:16px; color:var(--accent); }
+.stat-value { font-size:0.82rem; font-weight:600; color:var(--text); }
+
+/* ===== INVENTORY ALERT ===== */
+.inv-alert { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:9px; background:#FEF3C7; border:1px solid #FDE68A; margin-bottom:8px; }
+.inv-alert i { color:#D97706; }
+.inv-alert p { font-size:0.8rem; color:#92400E; flex:1; }
+.inv-alert span { font-size:0.7rem; color:#B45309; font-weight:600; }
+
+/* ===== TABS ===== */
+.tabs { display:flex; gap:4px; background:var(--bg); border-radius:8px; padding:4px; margin-bottom:20px; border:1px solid var(--border); width:fit-content; }
+.tab-btn { padding:7px 16px; border-radius:6px; font-family:'Poppins',sans-serif; font-size:0.8rem; font-weight:500; cursor:pointer; border:none; background:transparent; color:var(--text-light); transition:var(--transition); }
+.tab-btn.active { background:#fff; color:var(--accent); font-weight:600; box-shadow:0 1px 6px rgba(0,0,0,0.08); }
+
+/* ===== AVATAR INITIALS ===== */
+.user-avatar { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; color:#fff; flex-shrink:0; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px) {
+  .grid-2 { grid-template-columns:1fr; }
+  .grid-3 { grid-template-columns:1fr 1fr; }
+  .login-left { display:none; }
+  .login-right { width:100%; }
+}
+@media(max-width:600px) {
+  .grid-3 { grid-template-columns:1fr; }
+  .kpi-grid { grid-template-columns:1fr 1fr; }
+  .search-bar { display:none; }
+  .main-content { padding:16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="login-page">
+  <div class="login-left">
+    <div class="brand-logo">
+      <div class="logo-icon-wrap"><i class="fas fa-drafting-compass"></i></div>
+      <h1>Aventri Engineering Services</h1>
+      <p><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Batangas City, 4200, Philippines</p>
+    </div>
+    <div class="login-tagline">
+      <h2>Smart Construction<br>Management System</h2>
+      <p>Manage projects, resources, and teams across Batangas Province with confidence.</p>
+    </div>
+    <div class="login-decor"></div>
+  </div>
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <h2>Welcome Back 👷</h2>
+      <p>Sign in to your CMIS account to continue.</p>
+      <div class="login-error" id="login-error"><i class="fas fa-exclamation-circle"></i><span>Invalid credentials. Please try again.</span></div>
+      <div class="form-group">
+        <label>Username / Email</label>
+        <div class="input-wrap">
+          <i class="fas fa-user field-icon"></i>
+          <input type="text" id="login-user" placeholder="Enter your username or email" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock field-icon"></i>
+          <input type="password" id="login-pass" placeholder="Enter your password" />
+          <i class="fas fa-eye toggle-pw" id="toggle-pw" onclick="togglePw()"></i>
+        </div>
+      </div>
+      <div class="login-options">
+        <label class="remember-me"><input type="checkbox" /> Remember Me</label>
+        <a href="#" class="forgot-link">Forgot Password?</a>
+      </div>
+      <button class="btn-login" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> &nbsp;Sign In</button>
+      <div class="demo-accounts">
+        <p>Demo Accounts — Click to auto-fill</p>
+        <div class="demo-list">
+          <div class="demo-item" onclick="fillDemo('admin','admin123')">
+            <span><strong>Edan, Kristine Jewel P.</strong> &nbsp;·&nbsp; admin</span><span class="role-badge">Admin</span>
+          </div>
+          <div class="demo-item" onclick="fillDemo('projectmanager','pm123')">
+            <span><strong>Arellano, Mark Joven B.</strong> &nbsp;·&nbsp; projectmanager</span><span class="role-badge">Project Manager</span>
+          </div>
+          <div class="demo-item" onclick="fillDemo('projectmanager2','pm456')">
+            <span><strong>Maano, Kyla A.</strong> &nbsp;·&nbsp; projectmanager2</span><span class="role-badge">Project Manager</span>
+          </div>
+          <div class="demo-item" onclick="fillDemo('siteengineer','se123')">
+            <span><strong>Rodriguez, Jessa Mae G.</strong> &nbsp;·&nbsp; siteengineer</span><span class="role-badge">Site Engineer</span>
+          </div>
+          <div class="demo-item" onclick="fillDemo('siteengineer2','se456')">
+            <span><strong>Enriquez, Francine Kaye M.</strong> &nbsp;·&nbsp; siteengineer2</span><span class="role-badge">Site Engineer</span>
+          </div>
+          <div class="demo-item" onclick="fillDemo('accountant','acc123')">
+            <span><strong>Azucena, Ronn Michael G.</strong> &nbsp;·&nbsp; accountant</span><span class="role-badge">Accountant</span>
+          </div>
+          <div class="demo-item" onclick="fillDemo('staff','staff123')">
+            <span><strong>Diaz, Dennisse S.</strong> &nbsp;·&nbsp; staff</span><span class="role-badge">Staff</span>
+          </div>
+          <div class="demo-item" onclick="fillDemo('staff2','staff456')">
+            <span><strong>Jimenez, John Cloyd M.</strong> &nbsp;·&nbsp; staff2</span><span class="role-badge">Staff</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="main-app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo"><i class="fas fa-drafting-compass"></i></div>
+      <div class="brand-text">
+        <h1>Aventri Engineering</h1>
+        <p><i class="fas fa-map-marker-alt" style="color:var(--accent);font-size:0.6rem"></i> Batangas City, 4200</p>
+      </div>
+    </div>
+    <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search projects, reports, files..." />
+    </div>
+    <div class="header-actions">
+      <div class="notif-pos">
+        <div class="notif-btn" onclick="toggleNotif()">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge"></span>
+        </div>
+        <div class="notif-dropdown" id="notif-dropdown">
+          <div class="notif-header"><span>Notifications</span><a href="#">Mark all read</a></div>
+          <div class="notif-item">
+            <div class="notif-icon warn"><i class="fas fa-exclamation-triangle"></i></div>
+            <div><p>Low stock: Cement Bags – only 15 bags remaining</p><span>2 hours ago</span></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon danger"><i class="fas fa-clock"></i></div>
+            <div><p>Lipa City Road Widening – Activity delayed by 3 days</p><span>5 hours ago</span></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon info"><i class="fas fa-check-circle"></i></div>
+            <div><p>Tanauan Overpass – Foundation Works completed</p><span>Yesterday</span></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon warn"><i class="fas fa-tools"></i></div>
+            <div><p>Excavator #2 maintenance due – Schedule service</p><span>2 days ago</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="notif-pos">
+        <div class="profile-btn" onclick="toggleProfile()">
+          <div class="profile-avatar" id="p-avatar">AD</div>
+          <div class="profile-info">
+            <div class="p-name" id="p-name">Edan, Kristine Jewel</div>
+            <div class="p-role" id="p-role">Administrator</div>
+          </div>
+          <i class="fas fa-chevron-down" style="font-size:0.65rem;color:var(--text-light);margin-left:4px"></i>
+        </div>
+        <div class="profile-dropdown" id="profile-dropdown">
+          <div class="pd-item" onclick="showSection('settings')"><i class="fas fa-user-cog"></i> My Profile</div>
+          <div class="pd-item" onclick="showSection('settings')"><i class="fas fa-cog"></i> Settings</div>
+          <div class="pd-divider"></div>
+          <div class="pd-item" style="color:var(--danger)" onclick="doLogout()"><i class="fas fa-sign-out-alt" style="color:var(--danger)"></i> Sign Out</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <!-- OVERVIEW: all roles -->
+      <div class="sidebar-section" data-module="overview">
+        <div class="sidebar-section-label">Overview</div>
+        <div class="nav-item active" onclick="showSection('dashboard')"><i class="fas fa-th-large"></i><span>Dashboard</span></div>
+        <div class="nav-item" onclick="showSection('notifications')"><i class="fas fa-bell"></i><span>Notifications</span></div>
+      </div>
+      <!-- PROJECT MANAGEMENT: admin, projectmanager -->
+      <div class="sidebar-section" data-module="projects">
+        <div class="sidebar-section-label">Project Management</div>
+        <div class="nav-item" onclick="showSection('project-list')"><i class="fas fa-project-diagram"></i><span>Project List</span></div>
+        <div class="nav-item rbac-action" data-perm="add_project" onclick="openAddProject()"><i class="fas fa-plus-circle"></i><span>Add Project</span></div>
+        <div class="nav-item" onclick="showSection('project-details')"><i class="fas fa-info-circle"></i><span>Project Details</span></div>
+      </div>
+      <!-- PROJECT SCHEDULING: admin, projectmanager, siteengineer -->
+      <div class="sidebar-section" data-module="scheduling">
+        <div class="sidebar-section-label">Project Scheduling</div>
+        <div class="nav-item" onclick="showSection('scheduling')"><i class="fas fa-calendar-alt"></i><span>Scheduling Overview</span></div>
+        <div class="nav-item" onclick="showSection('gantt')"><i class="fas fa-stream"></i><span>Gantt Chart</span></div>
+        <div class="nav-item" onclick="showSection('activity-tracking')"><i class="fas fa-tasks"></i><span>Activity Tracking</span></div>
+      </div>
+      <!-- SITE OPERATIONS: admin, projectmanager, siteengineer, staff -->
+      <div class="sidebar-section" data-module="site">
+        <div class="sidebar-section-label">Site Operations</div>
+        <div class="nav-item" onclick="showSection('daily-reports')"><i class="fas fa-clipboard-list"></i><span>Daily Reports</span></div>
+        <div class="nav-item" onclick="showSection('site-monitoring')"><i class="fas fa-hard-hat"></i><span>Site Monitoring</span></div>
+      </div>
+      <!-- RESOURCES: admin, projectmanager -->
+      <div class="sidebar-section" data-module="resources">
+        <div class="sidebar-section-label">Resources</div>
+        <div class="nav-item" onclick="showSection('inventory')"><i class="fas fa-boxes"></i><span>Inventory List</span></div>
+        <div class="nav-item" onclick="showSection('material-requests')"><i class="fas fa-shopping-cart"></i><span>Material Requests</span></div>
+        <div class="nav-item" onclick="showSection('equipment')"><i class="fas fa-truck"></i><span>Equipment List</span></div>
+        <div class="nav-item" onclick="showSection('maintenance')"><i class="fas fa-wrench"></i><span>Maintenance Schedule</span></div>
+      </div>
+      <!-- HR & PAYROLL: admin, accountant -->
+      <div class="sidebar-section" data-module="hr">
+        <div class="sidebar-section-label">HR & Payroll</div>
+        <div class="nav-item" onclick="showSection('employees')"><i class="fas fa-users"></i><span>Employee List</span></div>
+        <div class="nav-item" onclick="showSection('attendance')"><i class="fas fa-calendar-check"></i><span>Attendance</span></div>
+        <div class="nav-item" onclick="showSection('payroll')"><i class="fas fa-money-bill-wave"></i><span>Payroll</span></div>
+      </div>
+      <!-- REPORTS & ANALYTICS: admin, projectmanager, accountant -->
+      <div class="sidebar-section" data-module="reports">
+        <div class="sidebar-section-label">Reports & Analytics</div>
+        <div class="nav-item" onclick="showSection('reports')"><i class="fas fa-chart-bar"></i><span>Project Reports</span></div>
+        <div class="nav-item" onclick="showSection('cost-reports')"><i class="fas fa-coins"></i><span>Cost Reports</span></div>
+        <div class="nav-item" onclick="showSection('analytics')"><i class="fas fa-chart-line"></i><span>Charts & Analytics</span></div>
+      </div>
+      <!-- FILES: admin, projectmanager, siteengineer, staff -->
+      <div class="sidebar-section" data-module="files">
+        <div class="sidebar-section-label">Files</div>
+        <div class="nav-item" onclick="showSection('files')"><i class="fas fa-folder-open"></i><span>File Manager</span></div>
+      </div>
+      <!-- USER MANAGEMENT: admin only -->
+      <div class="sidebar-section" data-module="users">
+        <div class="sidebar-section-label">User Management</div>
+        <div class="nav-item" onclick="showSection('users')"><i class="fas fa-user-shield"></i><span>User Management</span></div>
+      </div>
+      <!-- SETTINGS: admin only -->
+      <div class="sidebar-section" data-module="settings">
+        <div class="sidebar-section-label">Settings</div>
+        <div class="nav-item" onclick="showSection('settings')"><i class="fas fa-cog"></i><span>Settings</span></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="nav-item nav-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i><span>Sign Out</span></div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div class="section active" id="sec-dashboard">
+        <div class="page-header">
+          <div>
+            <h2><i class="fas fa-th-large"></i> Dashboard Overview</h2>
+            <p id="dash-greeting">Welcome back! Here's what's happening across Batangas Province projects.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div id="role-access-badge"></div>
+            <span style="font-size:0.8rem;color:var(--text-light)"><i class="fas fa-calendar"></i> May 2, 2026</span>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card" style="--kpi-color:#00B4D8;--kpi-light:rgba(0,180,216,0.1)">
+            <div class="kpi-icon"><i class="fas fa-project-diagram"></i></div>
+            <div class="kpi-info">
+              <div class="kpi-value">8</div>
+              <div class="kpi-label">Active Projects</div>
+              <div class="kpi-change up"><i class="fas fa-arrow-up"></i> 2 this month</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="--kpi-color:#10B981;--kpi-light:#D1FAE5">
+            <div class="kpi-icon"><i class="fas fa-peso-sign"></i></div>
+            <div class="kpi-info">
+              <div class="kpi-value">₱48.2M</div>
+              <div class="kpi-label">Total Project Cost</div>
+              <div class="kpi-change up"><i class="fas fa-arrow-up"></i> +₱3.1M</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="--kpi-color:#F59E0B;--kpi-light:#FEF3C7">
+            <div class="kpi-icon"><i class="fas fa-hard-hat"></i></div>
+            <div class="kpi-info">
+              <div class="kpi-value">127</div>
+              <div class="kpi-label">Workforce Count</div>
+              <div class="kpi-change down"><i class="fas fa-arrow-down"></i> -3 today</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="--kpi-color:#EF4444;--kpi-light:#FEE2E2">
+            <div class="kpi-icon"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="kpi-info">
+              <div class="kpi-value">5</div>
+              <div class="kpi-label">Low Stock Alerts</div>
+              <div class="kpi-change down"><i class="fas fa-arrow-up"></i> Critical</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="--kpi-color:#8B5CF6;--kpi-light:#EDE9FE">
+            <div class="kpi-icon"><i class="fas fa-chart-pie"></i></div>
+            <div class="kpi-info">
+              <div class="kpi-value">67%</div>
+              <div class="kpi-label">Completion Rate</div>
+              <div class="kpi-change up"><i class="fas fa-arrow-up"></i> +4% vs last month</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="--kpi-color:#EF4444;--kpi-light:#FEE2E2">
+            <div class="kpi-icon"><i class="fas fa-clock"></i></div>
+            <div class="kpi-info">
+              <div class="kpi-value">3</div>
+              <div class="kpi-label">Delayed Activities</div>
+              <div class="kpi-change down"><i class="fas fa-minus"></i> Needs attention</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Project Progress Chart -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="fas fa-chart-bar"></i> Project Progress Overview</span>
+              <select class="form-control" style="width:auto;padding:5px 10px;font-size:0.75rem">
+                <option>All Projects</option>
+              </select>
+            </div>
+            <div class="chart-wrap"><canvas id="progressChart"></canvas></div>
+          </div>
+
+          <!-- Cost Distribution Chart -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="fas fa-chart-donut"></i> Cost Distribution</span>
+            </div>
+            <div class="chart-wrap"><canvas id="costChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Recent Projects -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="fas fa-project-diagram"></i> Recent Projects</span>
+              <button class="btn btn-outline btn-sm" onclick="showSection('project-list')">View All</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--bg);border-radius:8px">
+                <div>
+                  <div style="font-size:0.82rem;font-weight:600;color:var(--text)">Batangas City Hall Extension</div>
+                  <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Batangas City</div>
+                </div>
+                <span class="badge badge-info">Ongoing</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--bg);border-radius:8px">
+                <div>
+                  <div style="font-size:0.82rem;font-weight:600;color:var(--text)">Lipa City Road Widening</div>
+                  <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Lipa City</div>
+                </div>
+                <span class="badge badge-warning">Delayed</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--bg);border-radius:8px">
+                <div>
+                  <div style="font-size:0.82rem;font-weight:600;color:var(--text)">Tanauan Overpass Bridge</div>
+                  <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Tanauan City</div>
+                </div>
+                <span class="badge badge-info">Ongoing</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--bg);border-radius:8px">
+                <div>
+                  <div style="font-size:0.82rem;font-weight:600;color:var(--text)">Nasugbu Beachfront Dev.</div>
+                  <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Nasugbu</div>
+                </div>
+                <span class="badge badge-success">Completed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inventory Alerts & Attendance -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-exclamation-triangle" style="color:var(--warning)"></i> Inventory Alerts</span>
+              </div>
+              <div class="inv-alert"><i class="fas fa-box"></i><p>Cement Bags (Type I)</p><span>15 bags left</span></div>
+              <div class="inv-alert"><i class="fas fa-box"></i><p>Rebar 10mm</p><span>8 bundles left</span></div>
+              <div class="inv-alert" style="background:#FEE2E2;border-color:#FECACA"><i class="fas fa-box" style="color:var(--danger)"></i><p style="color:#991B1B">Sand – Batangas Source</p><span style="color:#991B1B">CRITICAL: 2 cu.m</span></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-user-clock"></i> Today's Attendance</span>
+              </div>
+              <div style="display:flex;gap:16px;margin-bottom:12px">
+                <div style="text-align:center"><div style="font-size:1.4rem;font-weight:800;color:var(--success)">109</div><div style="font-size:0.7rem;color:var(--text-light)">Present</div></div>
+                <div style="text-align:center"><div style="font-size:1.4rem;font-weight:800;color:var(--danger)">12</div><div style="font-size:0.7rem;color:var(--text-light)">Absent</div></div>
+                <div style="text-align:center"><div style="font-size:1.4rem;font-weight:800;color:var(--warning)">6</div><div style="font-size:0.7rem;color:var(--text-light)">Late</div></div>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:86%;background:linear-gradient(90deg,var(--success),#34D399)"></div></div>
+              <div style="font-size:0.7rem;color:var(--text-light);margin-top:6px">86% attendance rate today</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== NOTIFICATIONS ===== -->
+      <div class="section" id="sec-notifications">
+        <div class="page-header">
+          <div><h2><i class="fas fa-bell"></i> Notifications</h2><p>All system alerts and updates</p></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="notif-item" style="border-radius:9px;border:1px solid var(--border)"><div class="notif-icon warn"><i class="fas fa-exclamation-triangle"></i></div><div><p>Low stock: Cement Bags – only 15 bags remaining in Batangas City warehouse</p><span>2 hours ago</span></div></div>
+            <div class="notif-item" style="border-radius:9px;border:1px solid var(--border)"><div class="notif-icon danger"><i class="fas fa-clock"></i></div><div><p>Lipa City Road Widening – Slab Works activity delayed by 3 days due to weather</p><span>5 hours ago</span></div></div>
+            <div class="notif-item" style="border-radius:9px;border:1px solid var(--border)"><div class="notif-icon info"><i class="fas fa-check-circle"></i></div><div><p>Tanauan Overpass – Foundation Works marked as completed by Engineer Rodriguez</p><span>Yesterday</span></div></div>
+            <div class="notif-item" style="border-radius:9px;border:1px solid var(--border)"><div class="notif-icon warn"><i class="fas fa-tools"></i></div><div><p>Excavator Unit #2 – Scheduled maintenance is overdue. Contact equipment team.</p><span>2 days ago</span></div></div>
+            <div class="notif-item" style="border-radius:9px;border:1px solid var(--border)"><div class="notif-icon info"><i class="fas fa-file-alt"></i></div><div><p>New daily report submitted for Nasugbu Beachfront Development by Site Engineer Enriquez</p><span>3 days ago</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PROJECT LIST ===== -->
+      <div class="section" id="sec-project-list">
+        <div class="page-header">
+          <div><h2><i class="fas fa-project-diagram"></i> Project List</h2><p>All construction projects in Batangas Province</p></div>
+          <button class="btn btn-primary" data-perm="add_project" onclick="openAddProject()"><i class="fas fa-plus"></i> Add Project</button>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" placeholder="Search projects..." style="min-width:200px" />
+            <select><option>All Status</option><option>Ongoing</option><option>Completed</option><option>Delayed</option><option>Not Started</option></select>
+            <select><option>All Locations</option><option>Batangas City</option><option>Lipa City</option><option>Tanauan City</option><option>Santo Tomas</option><option>Nasugbu</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Project ID</th><th>Project Name</th><th>Location</th><th>Status</th><th>Budget</th><th>Progress</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#PRJ-001</td><td><strong>Batangas City Hall Extension</strong></td><td><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Batangas City</td><td><span class="badge badge-info">Ongoing</span></td><td>₱12,500,000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:72%"></div></div><span style="font-size:0.72rem;font-weight:600">72%</span></div></td><td><button class="btn btn-outline btn-sm" onclick="showSection('project-details')"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#PRJ-002</td><td><strong>Lipa City Road Widening</strong></td><td><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Lipa City</td><td><span class="badge badge-warning">Delayed</span></td><td>₱8,200,000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:45%"></div></div><span style="font-size:0.72rem;font-weight:600">45%</span></div></td><td><button class="btn btn-outline btn-sm" onclick="showSection('project-details')"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#PRJ-003</td><td><strong>Tanauan Overpass Bridge</strong></td><td><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Tanauan City</td><td><span class="badge badge-info">Ongoing</span></td><td>₱15,800,000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:58%"></div></div><span style="font-size:0.72rem;font-weight:600">58%</span></div></td><td><button class="btn btn-outline btn-sm" onclick="showSection('project-details')"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#PRJ-004</td><td><strong>Nasugbu Beachfront Dev.</strong></td><td><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Nasugbu</td><td><span class="badge badge-success">Completed</span></td><td>₱5,400,000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:100%;background:linear-gradient(90deg,var(--success),#34D399)"></div></div><span style="font-size:0.72rem;font-weight:600">100%</span></div></td><td><button class="btn btn-outline btn-sm" onclick="showSection('project-details')"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#PRJ-005</td><td><strong>Lemery Public Market</strong></td><td><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Lemery</td><td><span class="badge badge-info">Ongoing</span></td><td>₱3,700,000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:30%"></div></div><span style="font-size:0.72rem;font-weight:600">30%</span></div></td><td><button class="btn btn-outline btn-sm" onclick="showSection('project-details')"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#PRJ-006</td><td><strong>Bauan Health Center</strong></td><td><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Bauan</td><td><span class="badge badge-gray">Not Started</span></td><td>₱2,100,000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:0%"></div></div><span style="font-size:0.72rem;font-weight:600">0%</span></div></td><td><button class="btn btn-outline btn-sm" onclick="showSection('project-details')"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#PRJ-007</td><td><strong>Rosario Elementary School</strong></td><td><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Rosario</td><td><span class="badge badge-info">Ongoing</span></td><td>₱4,500,000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:65%"></div></div><span style="font-size:0.72rem;font-weight:600">65%</span></div></td><td><button class="btn btn-outline btn-sm" onclick="showSection('project-details')"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#PRJ-008</td><td><strong>Santo Tomas Flood Control</strong></td><td><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Santo Tomas</td><td><span class="badge badge-warning">Delayed</span></td><td>₱6,300,000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:40%"></div></div><span style="font-size:0.72rem;font-weight:600">40%</span></div></td><td><button class="btn btn-outline btn-sm" onclick="showSection('project-details')"><i class="fas fa-eye"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PROJECT DETAILS ===== -->
+      <div class="section" id="sec-project-details">
+        <div class="page-header">
+          <div><h2><i class="fas fa-info-circle"></i> Project Details</h2><p>Batangas City Hall Extension – PRJ-001</p></div>
+          <button class="btn btn-outline" onclick="showSection('project-list')"><i class="fas fa-arrow-left"></i> Back</button>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-building"></i> Project Information</span><span class="badge badge-info">Ongoing</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-hashtag"></i> Project ID</span><span class="stat-value">PRJ-001</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-building"></i> Project Name</span><span class="stat-value">Batangas City Hall Extension</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-map-marker-alt"></i> Location</span><span class="stat-value">Batangas City</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-calendar-start"></i> Start Date</span><span class="stat-value">Jan 15, 2026</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-calendar-end"></i> Target End</span><span class="stat-value">Aug 30, 2026</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-coins"></i> Budget</span><span class="stat-value">₱12,500,000</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-user-tie"></i> Project Manager</span><span class="stat-value">Arellano, Mark Joven</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-hard-hat"></i> Site Engineer</span><span class="stat-value">Rodriguez, Jessa Mae</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header"><span class="card-title"><i class="fas fa-chart-pie"></i> Progress</span><span style="font-size:1.3rem;font-weight:800;color:var(--accent)">72%</span></div>
+              <div class="progress-bar" style="height:10px"><div class="progress-fill" style="width:72%"></div></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px;text-align:center">
+                <div><div style="font-size:1rem;font-weight:700;color:var(--success)">9</div><div style="font-size:0.7rem;color:var(--text-light)">Completed</div></div>
+                <div><div style="font-size:1rem;font-weight:700;color:var(--accent)">3</div><div style="font-size:0.7rem;color:var(--text-light)">Ongoing</div></div>
+                <div><div style="font-size:1rem;font-weight:700;color:var(--secondary)">0</div><div style="font-size:0.7rem;color:var(--text-light)">Delayed</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title"><i class="fas fa-coins"></i> Budget Utilization</span></div>
+              <div class="stat-row"><span class="stat-label"><i class="fas fa-check"></i> Spent</span><span class="stat-value" style="color:var(--accent)">₱8,900,000</span></div>
+              <div class="stat-row"><span class="stat-label"><i class="fas fa-clock"></i> Remaining</span><span class="stat-value" style="color:var(--success)">₱3,600,000</span></div>
+              <div class="progress-bar" style="margin-top:10px;height:8px"><div class="progress-fill" style="width:71%;background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div>
+              <div style="font-size:0.7rem;color:var(--text-light);margin-top:6px">71.2% of budget utilized</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title"><i class="fas fa-tasks"></i> Activity Status</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Activity</th><th>Start</th><th>End</th><th>Status</th><th>Progress</th></tr></thead>
+              <tbody>
+                <tr><td>Site Preparation</td><td>Jan 15</td><td>Jan 25</td><td><span class="badge badge-success">Completed</span></td><td>100%</td></tr>
+                <tr><td>Excavation</td><td>Jan 26</td><td>Feb 10</td><td><span class="badge badge-success">Completed</span></td><td>100%</td></tr>
+                <tr><td>Foundation Works</td><td>Feb 11</td><td>Mar 5</td><td><span class="badge badge-success">Completed</span></td><td>100%</td></tr>
+                <tr><td>Column Construction</td><td>Mar 6</td><td>Apr 20</td><td><span class="badge badge-info">Ongoing</span></td><td>80%</td></tr>
+                <tr><td>Slab Works</td><td>Apr 21</td><td>May 30</td><td><span class="badge badge-info">Ongoing</span></td><td>40%</td></tr>
+                <tr><td>Masonry</td><td>Jun 1</td><td>Jun 30</td><td><span class="badge badge-gray">Not Started</span></td><td>0%</td></tr>
+                <tr><td>Roofing</td><td>Jul 1</td><td>Jul 20</td><td><span class="badge badge-gray">Not Started</span></td><td>0%</td></tr>
+                <tr><td>Electrical & Plumbing</td><td>Jul 15</td><td>Aug 5</td><td><span class="badge badge-gray">Not Started</span></td><td>0%</td></tr>
+                <tr><td>Finishing Works</td><td>Aug 6</td><td>Aug 30</td><td><span class="badge badge-gray">Not Started</span></td><td>0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SCHEDULING ===== -->
+      <div class="section" id="sec-scheduling">
+        <div class="page-header">
+          <div><h2><i class="fas fa-calendar-alt"></i> Scheduling Overview</h2><p>Project timelines and milestones</p></div>
+          <button class="btn btn-primary"><i class="fas fa-plus"></i> Add Activity</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-flag"></i> Upcoming Milestones</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:var(--accent)"></i> Column Completion – PRJ-001</span><span class="stat-value">Apr 20</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:var(--warning)"></i> Slab Works – PRJ-003</span><span class="stat-value">May 15</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:var(--danger)"></i> Delayed: Masonry – PRJ-002</span><span class="stat-value">Overdue</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:var(--success)"></i> Roofing – PRJ-007</span><span class="stat-value">Jun 1</span></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-chart-bar"></i> Activity Status Summary</span></div>
+            <div class="chart-wrap" style="height:160px"><canvas id="activityChart"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title"><i class="fas fa-list-check"></i> All Scheduled Activities</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Activity ID</th><th>Activity Name</th><th>Project</th><th>Start</th><th>End</th><th>Status</th><th>Assigned To</th></tr></thead>
+              <tbody>
+                <tr><td>ACT-001</td><td>Site Preparation</td><td>PRJ-001</td><td>Jan 15, 2026</td><td>Jan 25, 2026</td><td><span class="badge badge-success">Completed</span></td><td>Rodriguez, Jessa Mae</td></tr>
+                <tr><td>ACT-002</td><td>Excavation</td><td>PRJ-001</td><td>Jan 26, 2026</td><td>Feb 10, 2026</td><td><span class="badge badge-success">Completed</span></td><td>Rodriguez, Jessa Mae</td></tr>
+                <tr><td>ACT-003</td><td>Foundation Works</td><td>PRJ-003</td><td>Feb 11, 2026</td><td>Mar 5, 2026</td><td><span class="badge badge-success">Completed</span></td><td>Enriquez, Francine Kaye</td></tr>
+                <tr><td>ACT-004</td><td>Column Construction</td><td>PRJ-001</td><td>Mar 6, 2026</td><td>Apr 20, 2026</td><td><span class="badge badge-info">Ongoing</span></td><td>Rodriguez, Jessa Mae</td></tr>
+                <tr><td>ACT-005</td><td>Slab Works</td><td>PRJ-002</td><td>Apr 1, 2026</td><td>Apr 30, 2026</td><td><span class="badge badge-warning">Delayed</span></td><td>Enriquez, Francine Kaye</td></tr>
+                <tr><td>ACT-006</td><td>Masonry</td><td>PRJ-003</td><td>Apr 21, 2026</td><td>May 20, 2026</td><td><span class="badge badge-info">Ongoing</span></td><td>Rodriguez, Jessa Mae</td></tr>
+                <tr><td>ACT-007</td><td>Roofing</td><td>PRJ-007</td><td>May 15, 2026</td><td>Jun 10, 2026</td><td><span class="badge badge-gray">Not Started</span></td><td>Enriquez, Francine Kaye</td></tr>
+                <tr><td>ACT-008</td><td>Electrical & Plumbing</td><td>PRJ-005</td><td>May 20, 2026</td><td>Jun 15, 2026</td><td><span class="badge badge-gray">Not Started</span></td><td>Rodriguez, Jessa Mae</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== GANTT CHART ===== -->
+      <div class="section" id="sec-gantt">
+        <div class="page-header">
+          <div><h2><i class="fas fa-stream"></i> Gantt Chart</h2><p>PRJ-001 – Batangas City Hall Extension</p></div>
+          <select class="form-control" style="width:auto" onchange="this.blur()">
+            <option>PRJ-001 – Batangas City Hall Extension</option>
+            <option>PRJ-002 – Lipa City Road Widening</option>
+            <option>PRJ-003 – Tanauan Overpass Bridge</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="gantt-container">
+            <div id="gantt-chart"></div>
+          </div>
+          <div class="gantt-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#94A3B8"></div> Not Started</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Ongoing</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--danger)"></div> Delayed</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--success)"></div> Completed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ACTIVITY TRACKING ===== -->
+      <div class="section" id="sec-activity-tracking">
+        <div class="page-header">
+          <div><h2><i class="fas fa-tasks"></i> Activity Tracking</h2><p>Track real-time construction activity progress</p></div>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="border-top:3px solid var(--success)">
+            <div class="card-header"><span class="card-title" style="color:var(--success)"><i class="fas fa-check-circle"></i> Completed</span><span class="badge badge-success">4</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="padding:10px;background:var(--bg);border-radius:8px;font-size:0.8rem"><strong>Site Preparation</strong><br><span style="color:var(--text-light);font-size:0.72rem">PRJ-001 • Jan 15–25</span></div>
+              <div style="padding:10px;background:var(--bg);border-radius:8px;font-size:0.8rem"><strong>Excavation</strong><br><span style="color:var(--text-light);font-size:0.72rem">PRJ-001 • Jan 26–Feb 10</span></div>
+              <div style="padding:10px;background:var(--bg);border-radius:8px;font-size:0.8rem"><strong>Foundation Works</strong><br><span style="color:var(--text-light);font-size:0.72rem">PRJ-003 • Feb 11–Mar 5</span></div>
+              <div style="padding:10px;background:var(--bg);border-radius:8px;font-size:0.8rem"><strong>Nasugbu Site Prep</strong><br><span style="color:var(--text-light);font-size:0.72rem">PRJ-004 • Jan 10–20</span></div>
+            </div>
+          </div>
+          <div class="card" style="border-top:3px solid var(--accent)">
+            <div class="card-header"><span class="card-title" style="color:var(--accent)"><i class="fas fa-spinner fa-spin"></i> Ongoing</span><span class="badge badge-info">3</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="padding:10px;background:var(--bg);border-radius:8px;font-size:0.8rem"><strong>Column Construction</strong><br><span style="color:var(--text-light);font-size:0.72rem">PRJ-001 • Mar 6–Apr 20</span><div class="progress-bar" style="margin-top:6px"><div class="progress-fill" style="width:80%"></div></div></div>
+              <div style="padding:10px;background:var(--bg);border-radius:8px;font-size:0.8rem"><strong>Masonry Works</strong><br><span style="color:var(--text-light);font-size:0.72rem">PRJ-003 • Apr 21–May 20</span><div class="progress-bar" style="margin-top:6px"><div class="progress-fill" style="width:35%"></div></div></div>
+              <div style="padding:10px;background:var(--bg);border-radius:8px;font-size:0.8rem"><strong>Flooring Works</strong><br><span style="color:var(--text-light);font-size:0.72rem">PRJ-007 • Apr 10–May 10</span><div class="progress-bar" style="margin-top:6px"><div class="progress-fill" style="width:60%"></div></div></div>
+            </div>
+          </div>
+          <div class="card" style="border-top:3px solid var(--danger)">
+            <div class="card-header"><span class="card-title" style="color:var(--danger)"><i class="fas fa-exclamation-circle"></i> Delayed</span><span class="badge badge-danger">2</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="padding:10px;background:#FEE2E2;border-radius:8px;font-size:0.8rem;border:1px solid #FECACA"><strong>Slab Works</strong><br><span style="color:#991B1B;font-size:0.72rem">PRJ-002 • Delayed 3 days</span><div style="font-size:0.7rem;color:#DC2626;margin-top:4px"><i class="fas fa-clock"></i> Was due Apr 30</div></div>
+              <div style="padding:10px;background:#FEE2E2;border-radius:8px;font-size:0.8rem;border:1px solid #FECACA"><strong>Drainage Works</strong><br><span style="color:#991B1B;font-size:0.72rem">PRJ-008 • Delayed 5 days</span><div style="font-size:0.7rem;color:#DC2626;margin-top:4px"><i class="fas fa-clock"></i> Was due Apr 25</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DAILY REPORTS ===== -->
+      <div class="section" id="sec-daily-reports">
+        <div class="page-header">
+          <div><h2><i class="fas fa-clipboard-list"></i> Daily Reports</h2><p>Site progress and activity reports</p></div>
+          <button class="btn btn-primary" onclick="document.getElementById('modal-report').classList.add('show')"><i class="fas fa-plus"></i> New Report</button>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <input type="date" value="2026-05-02" />
+            <select><option>All Projects</option><option>PRJ-001</option><option>PRJ-002</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Report ID</th><th>Date</th><th>Project</th><th>Prepared By</th><th>Weather</th><th>Workers</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>#RPT-042</td><td>May 2, 2026</td><td>PRJ-001 – Batangas City Hall</td><td>Rodriguez, Jessa Mae</td><td>☀️ Sunny</td><td>42</td><td><span class="badge badge-success">Submitted</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#RPT-041</td><td>May 1, 2026</td><td>PRJ-003 – Tanauan Overpass</td><td>Enriquez, Francine</td><td>⛅ Cloudy</td><td>35</td><td><span class="badge badge-success">Submitted</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#RPT-040</td><td>Apr 30, 2026</td><td>PRJ-002 – Lipa Road</td><td>Rodriguez, Jessa Mae</td><td>🌧️ Rainy</td><td>18</td><td><span class="badge badge-warning">Delayed</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#RPT-039</td><td>Apr 29, 2026</td><td>PRJ-007 – Rosario School</td><td>Enriquez, Francine</td><td>☀️ Sunny</td><td>28</td><td><span class="badge badge-success">Submitted</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SITE MONITORING ===== -->
+      <div class="section" id="sec-site-monitoring">
+        <div class="page-header">
+          <div><h2><i class="fas fa-hard-hat"></i> Site Monitoring</h2><p>Real-time site status overview</p></div>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="text-align:center">
+            <div style="font-size:2rem;margin-bottom:8px">🏗️</div>
+            <div style="font-weight:700;color:var(--primary);margin-bottom:4px">Batangas City Hall</div>
+            <span class="badge badge-info">Active</span>
+            <div style="margin-top:12px;font-size:0.78rem;color:var(--text-light)">42 workers on site<br>Weather: Sunny ☀️<br>Last update: 8:30 AM</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div style="font-size:2rem;margin-bottom:8px">🛣️</div>
+            <div style="font-weight:700;color:var(--primary);margin-bottom:4px">Lipa City Road</div>
+            <span class="badge badge-warning">Delayed</span>
+            <div style="margin-top:12px;font-size:0.78rem;color:var(--text-light)">18 workers on site<br>Weather: Rainy 🌧️<br>Last update: 7:45 AM</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div style="font-size:2rem;margin-bottom:8px">🌉</div>
+            <div style="font-weight:700;color:var(--primary);margin-bottom:4px">Tanauan Overpass</div>
+            <span class="badge badge-info">Active</span>
+            <div style="margin-top:12px;font-size:0.78rem;color:var(--text-light)">35 workers on site<br>Weather: Cloudy ⛅<br>Last update: 8:00 AM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== INVENTORY ===== -->
+      <div class="section" id="sec-inventory">
+        <div class="page-header">
+          <div><h2><i class="fas fa-boxes"></i> Inventory List</h2><p>Construction materials and supplies tracking</p></div>
+          <button class="btn btn-primary"><i class="fas fa-plus"></i> Add Item</button>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" placeholder="Search inventory..." />
+            <select><option>All Categories</option><option>Cement & Concrete</option><option>Steel & Rebar</option><option>Sand & Gravel</option><option>Wood & Lumber</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item ID</th><th>Material Name</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Unit Cost</th><th>Warehouse</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>INV-001</td><td>Cement Bags (Type I)</td><td>Cement</td><td>15</td><td>Bags</td><td>₱270</td><td>Batangas City</td><td><span class="badge badge-danger">Low Stock</span></td></tr>
+                <tr><td>INV-002</td><td>Rebar 10mm</td><td>Steel</td><td>8</td><td>Bundles</td><td>₱3,200</td><td>Lipa City</td><td><span class="badge badge-warning">Low Stock</span></td></tr>
+                <tr><td>INV-003</td><td>Sand – Batangas Source</td><td>Sand</td><td>2</td><td>Cu.m</td><td>₱900</td><td>Batangas City</td><td><span class="badge badge-danger">Critical</span></td></tr>
+                <tr><td>INV-004</td><td>Rebar 12mm</td><td>Steel</td><td>85</td><td>Pcs</td><td>₱185</td><td>Tanauan</td><td><span class="badge badge-success">In Stock</span></td></tr>
+                <tr><td>INV-005</td><td>Hollow Blocks 6"</td><td>Masonry</td><td>2400</td><td>Pcs</td><td>₱18</td><td>Batangas City</td><td><span class="badge badge-success">In Stock</span></td></tr>
+                <tr><td>INV-006</td><td>Gravel (3/4")</td><td>Aggregate</td><td>45</td><td>Cu.m</td><td>₱1,100</td><td>Lemery</td><td><span class="badge badge-success">In Stock</span></td></tr>
+                <tr><td>INV-007</td><td>Plywood (3/4")</td><td>Wood</td><td>60</td><td>Sheets</td><td>₱680</td><td>Batangas City</td><td><span class="badge badge-success">In Stock</span></td></tr>
+                <tr><td>INV-008</td><td>Paint (White) – 4L</td><td>Finishing</td><td>30</td><td>Cans</td><td>₱420</td><td>Nasugbu</td><td><span class="badge badge-success">In Stock</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MATERIAL REQUESTS ===== -->
+      <div class="section" id="sec-material-requests">
+        <div class="page-header">
+          <div><h2><i class="fas fa-shopping-cart"></i> Material Requests</h2><p>Purchase and requisition orders</p></div>
+          <button class="btn btn-primary"><i class="fas fa-plus"></i> New Request</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Request ID</th><th>Material</th><th>Quantity</th><th>Project</th><th>Requested By</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>#MR-018</td><td>Cement Bags (Type I) – 200 bags</td><td>200 bags</td><td>PRJ-001</td><td>Rodriguez, Jessa Mae</td><td>May 2, 2026</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-success btn-sm">Approve</button></td></tr>
+                <tr><td>#MR-017</td><td>Rebar 10mm – 50 bundles</td><td>50 bundles</td><td>PRJ-002</td><td>Enriquez, Francine</td><td>May 1, 2026</td><td><span class="badge badge-info">Approved</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#MR-016</td><td>Sand – 20 cu.m</td><td>20 cu.m</td><td>PRJ-001</td><td>Rodriguez, Jessa Mae</td><td>Apr 30, 2026</td><td><span class="badge badge-success">Delivered</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== EQUIPMENT ===== -->
+      <div class="section" id="sec-equipment">
+        <div class="page-header">
+          <div><h2><i class="fas fa-truck"></i> Equipment List</h2><p>Heavy equipment and machinery tracking</p></div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Equip. ID</th><th>Equipment Name</th><th>Type</th><th>Assigned To</th><th>Status</th><th>Last Service</th></tr></thead>
+              <tbody>
+                <tr><td>EQ-001</td><td>Excavator Unit #1 – CAT 320</td><td>Excavation</td><td>PRJ-001 – Batangas City</td><td><span class="badge badge-success">Operational</span></td><td>Mar 15, 2026</td></tr>
+                <tr><td>EQ-002</td><td>Excavator Unit #2 – Komatsu</td><td>Excavation</td><td>PRJ-003 – Tanauan</td><td><span class="badge badge-warning">Maintenance Due</span></td><td>Jan 10, 2026</td></tr>
+                <tr><td>EQ-003</td><td>Concrete Mixer #1</td><td>Concrete</td><td>PRJ-001 – Batangas City</td><td><span class="badge badge-success">Operational</span></td><td>Apr 5, 2026</td></tr>
+                <tr><td>EQ-004</td><td>Dump Truck #1 – Hino</td><td>Hauling</td><td>PRJ-002 – Lipa City</td><td><span class="badge badge-success">Operational</span></td><td>Apr 18, 2026</td></tr>
+                <tr><td>EQ-005</td><td>Tower Crane – Liebherr</td><td>Lifting</td><td>PRJ-003 – Tanauan</td><td><span class="badge badge-danger">Under Repair</span></td><td>Feb 20, 2026</td></tr>
+                <tr><td>EQ-006</td><td>Concrete Pump – Putzmeister</td><td>Concrete</td><td>PRJ-007 – Rosario</td><td><span class="badge badge-success">Operational</span></td><td>Apr 22, 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MAINTENANCE ===== -->
+      <div class="section" id="sec-maintenance">
+        <div class="page-header">
+          <div><h2><i class="fas fa-wrench"></i> Maintenance Schedule</h2><p>Equipment service and maintenance tracking</p></div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Equipment</th><th>Service Type</th><th>Scheduled</th><th>Assigned Technician</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Excavator Unit #2</td><td>Full Service & Oil Change</td><td>May 5, 2026</td><td>External – BatMech Corp</td><td><span class="badge badge-warning">Scheduled</span></td></tr>
+                <tr><td>Tower Crane</td><td>Structural Inspection & Repair</td><td>May 8, 2026</td><td>Liebherr Service Team</td><td><span class="badge badge-danger">Ongoing Repair</span></td></tr>
+                <tr><td>Dump Truck #1</td><td>Tire Replacement & Check</td><td>May 15, 2026</td><td>Internal Team</td><td><span class="badge badge-gray">Pending</span></td></tr>
+                <tr><td>Concrete Mixer #1</td><td>Routine Greasing</td><td>May 20, 2026</td><td>Internal Team</td><td><span class="badge badge-gray">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== EMPLOYEES ===== -->
+      <div class="section" id="sec-employees">
+        <div class="page-header">
+          <div><h2><i class="fas fa-users"></i> Employee List</h2><p>All registered personnel</p></div>
+          <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Add Employee</button>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" placeholder="Search employee..." />
+            <select><option>All Departments</option><option>Engineering</option><option>Management</option><option>Finance</option><option>Operations</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Emp. ID</th><th>Full Name</th><th>Position</th><th>Department</th><th>Status</th><th>Daily Rate</th></tr></thead>
+              <tbody>
+                <tr><td>EMP-001</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">KE</div>Edan, Kristine Jewel P.</div></td><td>System Administrator</td><td>IT/Admin</td><td><span class="badge badge-success">Active</span></td><td>₱1,800</td></tr>
+                <tr><td>EMP-002</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#14213D,#0077a8)">MA</div>Arellano, Mark Joven B.</div></td><td>Project Manager</td><td>Engineering</td><td><span class="badge badge-success">Active</span></td><td>₱2,200</td></tr>
+                <tr><td>EMP-003</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#EC4899,#BE185D)">KM</div>Maano, Kyla A.</div></td><td>Project Manager</td><td>Engineering</td><td><span class="badge badge-success">Active</span></td><td>₱2,200</td></tr>
+                <tr><td>EMP-004</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#10B981,#065F46)">JR</div>Rodriguez, Jessa Mae G.</div></td><td>Site Engineer</td><td>Engineering</td><td><span class="badge badge-success">Active</span></td><td>₱1,600</td></tr>
+                <tr><td>EMP-005</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#F59E0B,#B45309)">FE</div>Enriquez, Francine Kaye M.</div></td><td>Site Engineer</td><td>Engineering</td><td><span class="badge badge-success">Active</span></td><td>₱1,600</td></tr>
+                <tr><td>EMP-006</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#00B4D8,#0077a8)">RA</div>Azucena, Ronn Michael G.</div></td><td>Accountant</td><td>Finance</td><td><span class="badge badge-success">Active</span></td><td>₱1,500</td></tr>
+                <tr><td>EMP-007</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#6C757D,#374151)">DD</div>Diaz, Dennisse S.</div></td><td>Administrative Staff</td><td>Admin</td><td><span class="badge badge-success">Active</span></td><td>₱800</td></tr>
+                <tr><td>EMP-008</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#6C757D,#374151)">JJ</div>Jimenez, John Cloyd M.</div></td><td>Administrative Staff</td><td>Admin</td><td><span class="badge badge-success">Active</span></td><td>₱800</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ATTENDANCE ===== -->
+      <div class="section" id="sec-attendance">
+        <div class="page-header">
+          <div><h2><i class="fas fa-calendar-check"></i> Attendance</h2><p>Today: May 2, 2026</p></div>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header"><span class="card-title"><i class="fas fa-user-check"></i> Staff Attendance – Today</span></div>
+          <div class="attendance-grid">
+            <div class="att-card"><div class="att-avatar">KE</div><div class="att-info"><div class="att-name">Edan, Kristine J.</div><div class="att-status present">● Present – 8:00 AM</div></div></div>
+            <div class="att-card"><div class="att-avatar" style="background:linear-gradient(135deg,#14213D,#0077a8)">MA</div><div class="att-info"><div class="att-name">Arellano, Mark J.</div><div class="att-status present">● Present – 8:05 AM</div></div></div>
+            <div class="att-card"><div class="att-avatar" style="background:linear-gradient(135deg,#EC4899,#BE185D)">KM</div><div class="att-info"><div class="att-name">Maano, Kyla A.</div><div class="att-status late">● Late – 9:15 AM</div></div></div>
+            <div class="att-card"><div class="att-avatar" style="background:linear-gradient(135deg,#10B981,#065F46)">JR</div><div class="att-info"><div class="att-name">Rodriguez, Jessa M.</div><div class="att-status present">● Present – 7:50 AM</div></div></div>
+            <div class="att-card"><div class="att-avatar" style="background:linear-gradient(135deg,#F59E0B,#B45309)">FE</div><div class="att-info"><div class="att-name">Enriquez, Francine</div><div class="att-status present">● Present – 8:00 AM</div></div></div>
+            <div class="att-card"><div class="att-avatar" style="background:linear-gradient(135deg,#00B4D8,#0077a8)">RA</div><div class="att-info"><div class="att-name">Azucena, Ronn M.</div><div class="att-status absent">● Absent</div></div></div>
+            <div class="att-card"><div class="att-avatar" style="background:linear-gradient(135deg,#6C757D,#374151)">DD</div><div class="att-info"><div class="att-name">Diaz, Dennisse S.</div><div class="att-status present">● Present – 8:02 AM</div></div></div>
+            <div class="att-card"><div class="att-avatar" style="background:linear-gradient(135deg,#6C757D,#374151)">JJ</div><div class="att-info"><div class="att-name">Jimenez, John C.</div><div class="att-status present">● Present – 8:10 AM</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PAYROLL ===== -->
+      <div class="section" id="sec-payroll">
+        <div class="page-header">
+          <div><h2><i class="fas fa-money-bill-wave"></i> Payroll</h2><p>April 2026 Payroll Summary</p></div>
+          <button class="btn btn-primary"><i class="fas fa-file-export"></i> Export Payroll</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Employee</th><th>Position</th><th>Days Worked</th><th>Daily Rate</th><th>Gross Pay</th><th>Deductions</th><th>Net Pay</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Edan, Kristine J.</td><td>Admin</td><td>22</td><td>₱1,800</td><td>₱39,600</td><td>₱4,752</td><td><strong>₱34,848</strong></td><td><span class="badge badge-success">Paid</span></td></tr>
+                <tr><td>Arellano, Mark J.</td><td>Proj. Manager</td><td>22</td><td>₱2,200</td><td>₱48,400</td><td>₱5,808</td><td><strong>₱42,592</strong></td><td><span class="badge badge-success">Paid</span></td></tr>
+                <tr><td>Maano, Kyla A.</td><td>Proj. Manager</td><td>21</td><td>₱2,200</td><td>₱46,200</td><td>₱5,544</td><td><strong>₱40,656</strong></td><td><span class="badge badge-success">Paid</span></td></tr>
+                <tr><td>Rodriguez, Jessa M.</td><td>Site Engineer</td><td>22</td><td>₱1,600</td><td>₱35,200</td><td>₱4,224</td><td><strong>₱30,976</strong></td><td><span class="badge badge-success">Paid</span></td></tr>
+                <tr><td>Enriquez, Francine</td><td>Site Engineer</td><td>20</td><td>₱1,600</td><td>₱32,000</td><td>₱3,840</td><td><strong>₱28,160</strong></td><td><span class="badge badge-success">Paid</span></td></tr>
+                <tr><td>Azucena, Ronn M.</td><td>Accountant</td><td>22</td><td>₱1,500</td><td>₱33,000</td><td>₱3,960</td><td><strong>₱29,040</strong></td><td><span class="badge badge-success">Paid</span></td></tr>
+                <tr><td>Diaz, Dennisse S.</td><td>Staff</td><td>22</td><td>₱800</td><td>₱17,600</td><td>₱2,112</td><td><strong>₱15,488</strong></td><td><span class="badge badge-warning">Pending</span></td></tr>
+                <tr><td>Jimenez, John C.</td><td>Staff</td><td>21</td><td>₱800</td><td>₱16,800</td><td>₱2,016</td><td><strong>₱14,784</strong></td><td><span class="badge badge-warning">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:24px">
+            <div><div style="font-size:0.75rem;color:var(--text-light)">Total Gross Pay</div><div style="font-size:1.1rem;font-weight:700;color:var(--primary)">₱268,800</div></div>
+            <div><div style="font-size:0.75rem;color:var(--text-light)">Total Deductions</div><div style="font-size:1.1rem;font-weight:700;color:var(--danger)">₱32,256</div></div>
+            <div><div style="font-size:0.75rem;color:var(--text-light)">Total Net Pay</div><div style="font-size:1.1rem;font-weight:700;color:var(--success)">₱236,544</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REPORTS ===== -->
+      <div class="section" id="sec-reports">
+        <div class="page-header">
+          <div><h2><i class="fas fa-chart-bar"></i> Project Reports</h2><p>Comprehensive project performance reports</p></div>
+          <button class="btn btn-primary"><i class="fas fa-download"></i> Export PDF</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Report ID</th><th>Report Title</th><th>Project</th><th>Generated By</th><th>Date</th><th>Type</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>#REP-021</td><td>April Progress Report – City Hall</td><td>PRJ-001</td><td>Arellano, Mark J.</td><td>May 1, 2026</td><td><span class="badge badge-info">Progress</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#REP-020</td><td>Structural Assessment – Overpass</td><td>PRJ-003</td><td>Rodriguez, Jessa M.</td><td>Apr 28, 2026</td><td><span class="badge badge-primary">Technical</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#REP-019</td><td>Q1 2026 Summary Report</td><td>All</td><td>Maano, Kyla A.</td><td>Apr 1, 2026</td><td><span class="badge badge-success">Summary</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+                <tr><td>#REP-018</td><td>Nasugbu Completion Certificate</td><td>PRJ-004</td><td>Arellano, Mark J.</td><td>Mar 30, 2026</td><td><span class="badge badge-success">Completion</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== COST REPORTS ===== -->
+      <div class="section" id="sec-cost-reports">
+        <div class="page-header">
+          <div><h2><i class="fas fa-coins"></i> Cost Reports</h2><p>Financial summary and budget utilization</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-chart-line"></i> Monthly Cost Trend</span></div>
+            <div class="chart-wrap"><canvas id="costTrendChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-list"></i> Cost by Project</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:var(--accent)"></i> PRJ-001 Batangas City Hall</span><span class="stat-value">₱8,900,000</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:#F59E0B"></i> PRJ-002 Lipa Road</span><span class="stat-value">₱3,690,000</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:#10B981"></i> PRJ-003 Tanauan Bridge</span><span class="stat-value">₱9,164,000</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:#8B5CF6"></i> PRJ-004 Nasugbu</span><span class="stat-value">₱5,400,000</span></div>
+            <div class="stat-row"><span class="stat-label"><i class="fas fa-circle" style="color:#EF4444"></i> PRJ-005 Lemery Market</span><span class="stat-value">₱1,110,000</span></div>
+            <div class="stat-row" style="margin-top:8px;padding-top:12px;border-top:2px solid var(--border)"><span class="stat-label"><strong>Total Spent</strong></span><span class="stat-value" style="color:var(--accent);font-size:1rem"><strong>₱28,264,000</strong></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ANALYTICS ===== -->
+      <div class="section" id="sec-analytics">
+        <div class="page-header">
+          <div><h2><i class="fas fa-chart-line"></i> Charts & Analytics</h2><p>Visual insights and performance metrics</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-chart-bar"></i> Project Completion Status</span></div>
+            <div class="chart-wrap"><canvas id="analyticsBar"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-chart-pie"></i> Resource Allocation</span></div>
+            <div class="chart-wrap"><canvas id="analyticsPie"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title"><i class="fas fa-chart-line"></i> Workforce & Budget Trend (Jan–May 2026)</span></div>
+          <div class="chart-wrap" style="height:250px"><canvas id="trendChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ===== FILE MANAGER ===== -->
+      <div class="section" id="sec-files">
+        <div class="page-header">
+          <div><h2><i class="fas fa-folder-open"></i> File Manager</h2><p>Centralized project document storage</p></div>
+          <button class="btn btn-primary" data-perm="upload_files"><i class="fas fa-upload"></i> Upload File</button>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" placeholder="Search files..." style="min-width:220px" />
+            <select><option>All Types</option><option>PDF</option><option>DWG</option><option>Image</option><option>Document</option></select>
+            <select><option>All Projects</option><option>PRJ-001</option><option>PRJ-002</option><option>PRJ-003</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>File Name</th><th>Type</th><th>Related Project</th><th>Upload Date</th><th>Uploaded By</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="file-type-icon dwg"><i class="fas fa-drafting-compass"></i></div><span>Floor_Plan_PRJ001_Rev3.dwg</span></div></td>
+                  <td><span class="badge badge-primary">DWG</span></td><td>PRJ-001 – City Hall</td><td>Apr 28, 2026</td><td>Rodriguez, Jessa</td><td><span class="badge badge-success">Approved</span></td>
+                  <td style="display:flex;gap:6px;padding:11px 14px"><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button><button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button><button class="btn btn-sm" style="background:#FEE2E2;color:var(--danger);border:1px solid #FECACA"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="file-type-icon pdf"><i class="fas fa-file-pdf"></i></div><span>Contract_PRJ002_LipaRoad.pdf</span></div></td>
+                  <td><span class="badge badge-danger">PDF</span></td><td>PRJ-002 – Lipa Road</td><td>Jan 5, 2026</td><td>Arellano, Mark</td><td><span class="badge badge-success">Approved</span></td>
+                  <td style="display:flex;gap:6px;padding:11px 14px"><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button><button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button><button class="btn btn-sm" style="background:#FEE2E2;color:var(--danger);border:1px solid #FECACA"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="file-type-icon img"><i class="fas fa-image"></i></div><span>Site_Photo_PRJ003_May1.jpg</span></div></td>
+                  <td><span class="badge badge-success">Image</span></td><td>PRJ-003 – Tanauan</td><td>May 1, 2026</td><td>Enriquez, Francine</td><td><span class="badge badge-info">Pending Review</span></td>
+                  <td style="display:flex;gap:6px;padding:11px 14px"><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button><button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button><button class="btn btn-sm" style="background:#FEE2E2;color:var(--danger);border:1px solid #FECACA"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="file-type-icon pdf"><i class="fas fa-file-pdf"></i></div><span>Safety_Plan_2026_Aventri.pdf</span></div></td>
+                  <td><span class="badge badge-danger">PDF</span></td><td>All Projects</td><td>Jan 2, 2026</td><td>Edan, Kristine</td><td><span class="badge badge-success">Approved</span></td>
+                  <td style="display:flex;gap:6px;padding:11px 14px"><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button><button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button><button class="btn btn-sm" style="background:#FEE2E2;color:var(--danger);border:1px solid #FECACA"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="file-type-icon doc"><i class="fas fa-file-word"></i></div><span>Progress_Report_April2026.docx</span></div></td>
+                  <td><span class="badge badge-info">DOC</span></td><td>PRJ-001 – City Hall</td><td>May 1, 2026</td><td>Arellano, Mark</td><td><span class="badge badge-success">Approved</span></td>
+                  <td style="display:flex;gap:6px;padding:11px 14px"><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button><button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button><button class="btn btn-sm" style="background:#FEE2E2;color:var(--danger);border:1px solid #FECACA"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="file-type-icon xlsx"><i class="fas fa-file-excel"></i></div><span>Budget_Allocation_PRJ001.xlsx</span></div></td>
+                  <td><span class="badge badge-success">XLSX</span></td><td>PRJ-001 – City Hall</td><td>Jan 20, 2026</td><td>Azucena, Ronn</td><td><span class="badge badge-success">Approved</span></td>
+                  <td style="display:flex;gap:6px;padding:11px 14px"><button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i></button><button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button><button class="btn btn-sm" style="background:#FEE2E2;color:var(--danger);border:1px solid #FECACA"><i class="fas fa-trash"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== USER MANAGEMENT ===== -->
+      <div class="section" id="sec-users">
+        <div class="page-header">
+          <div><h2><i class="fas fa-user-shield"></i> User Management</h2><p>System users and role permissions</p></div>
+          <button class="btn btn-primary" data-perm="manage_users" onclick="document.getElementById('modal-user').classList.add('show')"><i class="fas fa-user-plus"></i> Add User</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>User ID</th><th>Full Name</th><th>Role</th><th>Email</th><th>Last Login</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>USR-001</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">KE</div>Edan, Kristine Jewel P.</div></td><td><span class="badge badge-primary">Admin</span></td><td>k.edan@aventri.ph</td><td>May 2, 2026 8:00 AM</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                <tr><td>USR-002</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#14213D,#0077a8)">MA</div>Arellano, Mark Joven B.</div></td><td><span class="badge badge-info">Project Manager</span></td><td>mj.arellano@aventri.ph</td><td>May 2, 2026 8:05 AM</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                <tr><td>USR-003</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#EC4899,#BE185D)">KM</div>Maano, Kyla A.</div></td><td><span class="badge badge-info">Project Manager</span></td><td>k.maano@aventri.ph</td><td>May 2, 2026 9:15 AM</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                <tr><td>USR-004</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#10B981,#065F46)">JR</div>Rodriguez, Jessa Mae G.</div></td><td><span class="badge badge-warning">Site Engineer</span></td><td>jm.rodriguez@aventri.ph</td><td>May 2, 2026 7:50 AM</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                <tr><td>USR-005</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#F59E0B,#B45309)">FE</div>Enriquez, Francine Kaye M.</div></td><td><span class="badge badge-warning">Site Engineer</span></td><td>fk.enriquez@aventri.ph</td><td>May 2, 2026 8:00 AM</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                <tr><td>USR-006</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#00B4D8,#0077a8)">RA</div>Azucena, Ronn Michael G.</div></td><td><span class="badge badge-success">Accountant</span></td><td>rm.azucena@aventri.ph</td><td>May 1, 2026 3:00 PM</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                <tr><td>USR-007</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#6C757D,#374151)">DD</div>Diaz, Dennisse S.</div></td><td><span class="badge badge-gray">Staff</span></td><td>d.diaz@aventri.ph</td><td>May 2, 2026 8:02 AM</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+                <tr><td>USR-008</td><td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar" style="background:linear-gradient(135deg,#6C757D,#374151)">JJ</div>Jimenez, John Cloyd M.</div></td><td><span class="badge badge-gray">Staff</span></td><td>jc.jimenez@aventri.ph</td><td>May 2, 2026 8:10 AM</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS ===== -->
+      <div class="section" id="sec-settings">
+        <div class="page-header">
+          <div><h2><i class="fas fa-cog"></i> Settings</h2><p>System configuration and preferences</p></div>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this,'tab-company')">Company Info</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-prefs')">Preferences</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-security')">Backup & Security</button>
+        </div>
+        <div id="tab-company">
+          <div class="card" style="max-width:600px">
+            <div class="card-header"><span class="card-title"><i class="fas fa-building"></i> Company Information</span></div>
+            <div class="form-group2"><label>Company Name</label><input class="form-control" value="Aventri Engineering Services" /></div>
+            <div class="form-group2"><label>Address</label><input class="form-control" value="Batangas City, 4200, Philippines" /></div>
+            <div class="form-group2"><label>Phone</label><input class="form-control" value="+63 43 123 4567" /></div>
+            <div class="form-group2"><label>Email</label><input class="form-control" value="info@aventri.ph" /></div>
+            <div class="form-group2"><label>Province of Operations</label><input class="form-control" value="Batangas Province" /></div>
+            <button class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+          </div>
+        </div>
+        <div id="tab-prefs" style="display:none">
+          <div class="card" style="max-width:600px">
+            <div class="card-header"><span class="card-title"><i class="fas fa-sliders-h"></i> System Preferences</span></div>
+            <div class="form-group2"><label>Currency</label><select class="form-control"><option>Philippine Peso (₱)</option></select></div>
+            <div class="form-group2"><label>Date Format</label><select class="form-control"><option>MM/DD/YYYY</option><option>DD/MM/YYYY</option></select></div>
+            <div class="form-group2"><label>Default Project Location</label><select class="form-control"><option>Batangas City</option><option>Lipa City</option><option>Tanauan City</option></select></div>
+            <button class="btn btn-primary"><i class="fas fa-save"></i> Save Preferences</button>
+          </div>
+        </div>
+        <div id="tab-security" style="display:none">
+          <div class="card" style="max-width:600px">
+            <div class="card-header"><span class="card-title"><i class="fas fa-shield-alt"></i> Backup & Security</span></div>
+            <div class="form-group2"><label>Last Backup</label><input class="form-control" value="May 1, 2026 11:59 PM" readonly /></div>
+            <div class="form-group2"><label>Auto Backup</label><select class="form-control"><option>Daily</option><option>Weekly</option></select></div>
+            <button class="btn btn-primary" style="margin-right:10px"><i class="fas fa-database"></i> Backup Now</button>
+            <button class="btn btn-outline"><i class="fas fa-key"></i> Change Password</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- end app-layout -->
+</div><!-- end main-app -->
+
+<!-- ===== MODALS ===== -->
+
+<!-- Add Project Modal -->
+<div class="modal-overlay" id="modal-project">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-plus-circle"></i> Add New Project</h3>
+      <button class="modal-close" onclick="document.getElementById('modal-project').classList.remove('show')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group2"><label>Project Name</label><input class="form-control" placeholder="e.g. Batangas City Hall Extension" /></div>
+      <div class="form-group2"><label>Location</label><select class="form-control"><option>Batangas City</option><option>Lipa City</option><option>Tanauan City</option><option>Santo Tomas</option><option>Nasugbu</option><option>Lemery</option><option>Bauan</option><option>Rosario</option></select></div>
+      <div class="form-group2"><label>Start Date</label><input class="form-control" type="date" /></div>
+      <div class="form-group2"><label>Target End Date</label><input class="form-control" type="date" /></div>
+      <div class="form-group2"><label>Budget (₱)</label><input class="form-control" type="number" placeholder="12500000" /></div>
+      <div class="form-group2"><label>Status</label><select class="form-control"><option>Not Started</option><option>Ongoing</option><option>Delayed</option><option>Completed</option></select></div>
+      <div class="form-group2"><label>Project Manager</label><select class="form-control"><option>Arellano, Mark Joven</option><option>Maano, Kyla A.</option></select></div>
+      <div class="form-group2"><label>Site Engineer</label><select class="form-control"><option>Rodriguez, Jessa Mae</option><option>Enriquez, Francine Kaye</option></select></div>
+    </div>
+    <div class="form-group2"><label>Description</label><textarea class="form-control" placeholder="Project scope and objectives..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-project').classList.remove('show')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('modal-project').classList.remove('show')"><i class="fas fa-save"></i> Create Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Daily Report Modal -->
+<div class="modal-overlay" id="modal-report">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-clipboard-list"></i> New Daily Report</h3>
+      <button class="modal-close" onclick="document.getElementById('modal-report').classList.remove('show')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group2"><label>Date</label><input class="form-control" type="date" value="2026-05-02" /></div>
+      <div class="form-group2"><label>Project</label><select class="form-control"><option>PRJ-001 – City Hall</option><option>PRJ-002 – Lipa Road</option><option>PRJ-003 – Tanauan Bridge</option></select></div>
+      <div class="form-group2"><label>Weather Condition</label><select class="form-control"><option>Sunny</option><option>Cloudy</option><option>Rainy</option><option>Windy</option></select></div>
+      <div class="form-group2"><label>Workers Present</label><input class="form-control" type="number" placeholder="42" /></div>
+    </div>
+    <div class="form-group2"><label>Activities Accomplished</label><textarea class="form-control" placeholder="Describe what was accomplished today..."></textarea></div>
+    <div class="form-group2"><label>Issues / Concerns</label><textarea class="form-control" placeholder="Any delays, safety issues, or concerns..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-report').classList.remove('show')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('modal-report').classList.remove('show')"><i class="fas fa-save"></i> Submit Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-user-plus"></i> Add New User</h3>
+      <button class="modal-close" onclick="document.getElementById('modal-user').classList.remove('show')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group2"><label>Last Name</label><input class="form-control" placeholder="e.g. Santos" /></div>
+      <div class="form-group2"><label>First Name</label><input class="form-control" placeholder="e.g. Juan dela Cruz" /></div>
+      <div class="form-group2"><label>Email</label><input class="form-control" type="email" placeholder="user@aventri.ph" /></div>
+      <div class="form-group2"><label>Role</label><select class="form-control"><option>Admin</option><option>Project Manager</option><option>Site Engineer</option><option>Accountant</option><option>Staff</option></select></div>
+      <div class="form-group2"><label>Password</label><input class="form-control" type="password" placeholder="Create password" /></div>
+      <div class="form-group2"><label>Status</label><select class="form-control"><option>Active</option><option>Inactive</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-user').classList.remove('show')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('modal-user').classList.remove('show')"><i class="fas fa-save"></i> Create User</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===================================================
+// AVENTRI CMIS — ROLE-BASED ACCESS CONTROL SYSTEM
+// ===================================================
+
+// ===== DEMO ACCOUNTS (8 users, 5 roles) =====
+const accounts = {
+  'admin':          { pass:'admin123',   role:'admin',          roleLabel:'Administrator',   name:'Edan, Kristine Jewel P.',    init:'KE' },
+  'projectmanager': { pass:'pm123',      role:'projectmanager', roleLabel:'Project Manager',  name:'Arellano, Mark Joven B.',    init:'MA' },
+  'projectmanager2':{ pass:'pm456',      role:'projectmanager', roleLabel:'Project Manager',  name:'Maano, Kyla A.',             init:'KM' },
+  'siteengineer':   { pass:'se123',      role:'siteengineer',   roleLabel:'Site Engineer',    name:'Rodriguez, Jessa Mae G.',    init:'JR' },
+  'siteengineer2':  { pass:'se456',      role:'siteengineer',   roleLabel:'Site Engineer',    name:'Enriquez, Francine Kaye M.', init:'FE' },
+  'accountant':     { pass:'acc123',     role:'accountant',     roleLabel:'Accountant',       name:'Azucena, Ronn Michael G.',   init:'RA' },
+  'staff':          { pass:'staff123',   role:'staff',          roleLabel:'Staff',            name:'Diaz, Dennisse S.',          init:'DD' },
+  'staff2':         { pass:'staff456',   role:'staff',          roleLabel:'Staff',            name:'Jimenez, John Cloyd M.',     init:'JJ' },
+};
+
+// ===== ROLE PERMISSIONS MAP =====
+// Defines which sidebar modules each role can access
+const ROLE_MODULES = {
+  admin:          ['overview','projects','scheduling','site','resources','hr','reports','files','users','settings'],
+  projectmanager: ['overview','projects','scheduling','site','resources','reports','files'],
+  siteengineer:   ['overview','scheduling','site','files'],
+  accountant:     ['overview','hr','reports'],
+  staff:          ['overview','site','files'],
+};
+
+// Defines which sections each role can navigate to
+const ROLE_SECTIONS = {
+  admin:          ['dashboard','notifications','project-list','project-details','scheduling','gantt','activity-tracking','daily-reports','site-monitoring','inventory','material-requests','equipment','maintenance','employees','attendance','payroll','reports','cost-reports','analytics','files','users','settings'],
+  projectmanager: ['dashboard','notifications','project-list','project-details','scheduling','gantt','activity-tracking','daily-reports','site-monitoring','inventory','material-requests','equipment','maintenance','reports','cost-reports','analytics','files'],
+  siteengineer:   ['dashboard','notifications','scheduling','gantt','activity-tracking','daily-reports','site-monitoring','files'],
+  accountant:     ['dashboard','notifications','employees','attendance','payroll','reports','cost-reports','analytics'],
+  staff:          ['dashboard','notifications','daily-reports','site-monitoring','files'],
+};
+
+// Defines what action buttons/features each role has
+const ROLE_PERMISSIONS = {
+  admin:          { add_project:true,  delete_project:true,  manage_users:true,  manage_payroll:true,  view_analytics:true,  system_settings:true,  upload_files:true,  delete_files:true  },
+  projectmanager: { add_project:true,  delete_project:false, manage_users:false, manage_payroll:false, view_analytics:true,  system_settings:false, upload_files:true,  delete_files:false },
+  siteengineer:   { add_project:false, delete_project:false, manage_users:false, manage_payroll:false, view_analytics:false, system_settings:false, upload_files:true,  delete_files:false },
+  accountant:     { add_project:false, delete_project:false, manage_users:false, manage_payroll:true,  view_analytics:true,  system_settings:false, upload_files:false, delete_files:false },
+  staff:          { add_project:false, delete_project:false, manage_users:false, manage_payroll:false, view_analytics:false, system_settings:false, upload_files:true,  delete_files:false },
+};
+
+// Role-specific dashboard KPI data
+const ROLE_DASHBOARD = {
+  admin: {
+    greeting: "Full system access. All projects and operations are visible.",
+    kpis: [
+      { icon:'fa-project-diagram', color:'#00B4D8', light:'rgba(0,180,216,0.1)', value:'8',    label:'Active Projects',    change:'up',   note:'2 this month' },
+      { icon:'fa-peso-sign',       color:'#10B981', light:'#D1FAE5',             value:'₱48.2M', label:'Total Project Cost', change:'up',   note:'+₱3.1M' },
+      { icon:'fa-hard-hat',        color:'#F59E0B', light:'#FEF3C7',             value:'127',  label:'Workforce Count',    change:'down', note:'-3 today' },
+      { icon:'fa-exclamation-triangle', color:'#EF4444', light:'#FEE2E2',        value:'5',    label:'Low Stock Alerts',   change:'down', note:'Critical' },
+      { icon:'fa-chart-pie',       color:'#8B5CF6', light:'#EDE9FE',             value:'67%',  label:'Completion Rate',    change:'up',   note:'+4% vs last month' },
+      { icon:'fa-clock',           color:'#EF4444', light:'#FEE2E2',             value:'3',    label:'Delayed Activities', change:'down', note:'Needs attention' },
+    ]
+  },
+  projectmanager: {
+    greeting: "Manage your projects, schedules, and team operations.",
+    kpis: [
+      { icon:'fa-project-diagram', color:'#00B4D8', light:'rgba(0,180,216,0.1)', value:'5',    label:'My Active Projects',  change:'up',   note:'2 this month' },
+      { icon:'fa-calendar-check',  color:'#10B981', light:'#D1FAE5',             value:'72%',  label:'On-Schedule Rate',    change:'up',   note:'+5% this week' },
+      { icon:'fa-clock',           color:'#EF4444', light:'#FEE2E2',             value:'2',    label:'Delayed Activities',  change:'down', note:'Needs attention' },
+      { icon:'fa-boxes',           color:'#F59E0B', light:'#FEF3C7',             value:'3',    label:'Low Stock Alerts',    change:'down', note:'Order needed' },
+      { icon:'fa-chart-bar',       color:'#8B5CF6', light:'#EDE9FE',             value:'58%',  label:'Avg. Completion',     change:'up',   note:'+3% this week' },
+      { icon:'fa-file-alt',        color:'#00B4D8', light:'rgba(0,180,216,0.1)', value:'14',   label:'Reports This Month',  change:'up',   note:'Latest: today' },
+    ]
+  },
+  siteengineer: {
+    greeting: "View your assigned site tasks, schedules, and submit daily reports.",
+    kpis: [
+      { icon:'fa-tasks',           color:'#00B4D8', light:'rgba(0,180,216,0.1)', value:'4',    label:'Assigned Activities', change:'up',   note:'2 ongoing' },
+      { icon:'fa-clipboard-check', color:'#10B981', light:'#D1FAE5',             value:'18',   label:'Reports Submitted',   change:'up',   note:'This month' },
+      { icon:'fa-clock',           color:'#EF4444', light:'#FEE2E2',             value:'1',    label:'Delayed Task',        change:'down', note:'Slab Works' },
+      { icon:'fa-calendar-alt',    color:'#8B5CF6', light:'#EDE9FE',             value:'3',    label:'Upcoming Deadlines',  change:'down', note:'This week' },
+    ]
+  },
+  accountant: {
+    greeting: "Monitor payroll, costs, and financial performance.",
+    kpis: [
+      { icon:'fa-money-bill-wave', color:'#10B981', light:'#D1FAE5',             value:'₱2.4M', label:'Monthly Payroll',     change:'up',   note:'Released' },
+      { icon:'fa-users',           color:'#00B4D8', light:'rgba(0,180,216,0.1)', value:'127',  label:'Total Employees',     change:'up',   note:'All sites' },
+      { icon:'fa-calendar-check',  color:'#F59E0B', light:'#FEF3C7',             value:'86%',  label:'Attendance Rate',     change:'up',   note:'+2% vs last week' },
+      { icon:'fa-chart-line',      color:'#8B5CF6', light:'#EDE9FE',             value:'₱48.2M', label:'Total Project Cost', change:'up',   note:'+₱3.1M' },
+    ]
+  },
+  staff: {
+    greeting: "View your assigned tasks and submit your daily reports.",
+    kpis: [
+      { icon:'fa-tasks',           color:'#00B4D8', light:'rgba(0,180,216,0.1)', value:'3',    label:'My Assigned Tasks',   change:'up',   note:'Due this week' },
+      { icon:'fa-clipboard-check', color:'#10B981', light:'#D1FAE5',             value:'6',    label:'Reports Submitted',   change:'up',   note:'This month' },
+      { icon:'fa-bullhorn',        color:'#F59E0B', light:'#FEF3C7',             value:'2',    label:'Announcements',       change:'up',   note:'Unread' },
+      { icon:'fa-calendar-day',    color:'#EF4444', light:'#FEE2E2',             value:'1',    label:'Report Due Today',    change:'down', note:'By 5:00 PM' },
+    ]
+  }
+};
+
+// ===== CURRENT SESSION =====
+let currentUser = null;
+
+// ===== DEMO FILL =====
+function fillDemo(u, p) {
+  document.getElementById('login-user').value = u;
+  document.getElementById('login-pass').value = p;
+}
+
+// ===== PASSWORD TOGGLE =====
+function togglePw() {
+  const input = document.getElementById('login-pass');
+  const icon = document.getElementById('toggle-pw');
+  if (input.type === 'password') {
+    input.type = 'text'; icon.classList.replace('fa-eye','fa-eye-slash');
+  } else {
+    input.type = 'password'; icon.classList.replace('fa-eye-slash','fa-eye');
+  }
+}
+
+// ===== LOGIN =====
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim().toLowerCase();
+  const p = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+
+  if (accounts[u] && accounts[u].pass === p) {
+    err.style.display = 'none';
+    currentUser = accounts[u];
+
+    // Update header profile
+    document.getElementById('p-name').textContent = currentUser.name;
+    document.getElementById('p-role').textContent = currentUser.roleLabel;
+    document.getElementById('p-avatar').textContent = currentUser.init;
+
+    // Switch UI
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('main-app').style.display = 'flex';
+
+    // Apply RBAC
+    applyRoleAccess(currentUser.role);
+
+    // Init charts & gantt
+    initCharts();
+    buildGantt();
+
+    // Reset to dashboard
+    showSection('dashboard');
+  } else {
+    err.style.display = 'flex';
+  }
+}
+
+// ===== LOGOUT =====
+function doLogout() {
+  currentUser = null;
+  chartsInit = false;
+  analyticsInit = false;
+  costInit = false;
+  document.getElementById('main-app').style.display = 'none';
+  document.getElementById('login-page').style.display = 'flex';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').style.display = 'none';
+  document.querySelectorAll('.profile-dropdown, .notif-dropdown').forEach(d => d.classList.remove('show'));
+}
+
+// ===== APPLY ROLE-BASED ACCESS CONTROL =====
+function applyRoleAccess(role) {
+  const allowedModules  = ROLE_MODULES[role]      || [];
+  const allowedSections = ROLE_SECTIONS[role]     || [];
+  const perms           = ROLE_PERMISSIONS[role]  || {};
+  const dashData        = ROLE_DASHBOARD[role]    || ROLE_DASHBOARD['staff'];
+
+  // 1. Show/hide sidebar sections
+  document.querySelectorAll('.sidebar-section[data-module]').forEach(section => {
+    const mod = section.getAttribute('data-module');
+    section.style.display = allowedModules.includes(mod) ? '' : 'none';
+  });
+
+  // 2. Show/hide permission-gated nav items (e.g. Add Project)
+  document.querySelectorAll('.rbac-action[data-perm]').forEach(el => {
+    const perm = el.getAttribute('data-perm');
+    el.style.display = perms[perm] ? '' : 'none';
+  });
+
+  // 3. Show/hide action buttons across all sections
+  document.querySelectorAll('[data-perm]').forEach(el => {
+    const perm = el.getAttribute('data-perm');
+    if (perm in perms) {
+      el.style.display = perms[perm] ? '' : 'none';
+    }
+  });
+
+  // 4. Render role-specific KPI cards on dashboard
+  renderDashboardKPIs(dashData);
+
+  // 5. Update dashboard greeting
+  const greetEl = document.getElementById('dash-greeting');
+  if (greetEl) greetEl.textContent = dashData.greeting;
+
+  // 6. Show role access badge in dashboard
+  renderRoleBadge(role);
+
+  // 7. Apply restricted-section overlay guards
+  applyNavGuards(allowedSections);
+}
+
+// ===== RENDER DYNAMIC KPI CARDS =====
+function renderDashboardKPIs(dashData) {
+  const grid = document.getElementById('kpi-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  dashData.kpis.forEach(k => {
+    const changeClass = k.change === 'up' ? 'up' : 'down';
+    const changeIcon  = k.change === 'up' ? 'fa-arrow-up' : (k.change === 'down' ? 'fa-arrow-down' : 'fa-minus');
+    grid.innerHTML += `
+      <div class="kpi-card" style="--kpi-color:${k.color};--kpi-light:${k.light}">
+        <div class="kpi-icon"><i class="fas ${k.icon}"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-change ${changeClass}"><i class="fas ${changeIcon}"></i> ${k.note}</div>
+        </div>
+      </div>`;
+  });
+}
+
+// ===== RENDER ROLE ACCESS BADGE =====
+function renderRoleBadge(role) {
+  const badgeEl = document.getElementById('role-access-badge');
+  if (!badgeEl) return;
+  const badgeColors = {
+    admin:          { bg:'#EEF2FF', color:'#3730A3', text:'Full Access' },
+    projectmanager: { bg:'rgba(0,180,216,0.12)', color:'#0077a8', text:'Project & Operations' },
+    siteengineer:   { bg:'#D1FAE5', color:'#065F46', text:'Site Access' },
+    accountant:     { bg:'#FEF3C7', color:'#92400E', text:'Finance Access' },
+    staff:          { bg:'#F1F5F9', color:'#475569', text:'Limited Access' },
+  };
+  const c = badgeColors[role] || badgeColors.staff;
+  badgeEl.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;background:${c.bg};color:${c.color}"><i class="fas fa-shield-alt"></i> ${c.text}</span>`;
+}
+
+// ===== NAV GUARDS — block unauthorized section access =====
+function applyNavGuards(allowedSections) {
+  // We intercept showSection() calls to prevent unauthorized navigation.
+  // The override is applied after login.
+  window._allowedSections = allowedSections;
+}
+
+// ===== SECTION SWITCHING (with RBAC guard) =====
+function showSection(id) {
+  // RBAC guard: block unauthorized section access
+  if (window._allowedSections && !window._allowedSections.includes(id)) {
+    showAccessDenied(id);
+    return;
+  }
+
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('sec-' + id);
+  if (target) target.classList.add('active');
+
+  // Highlight active nav item
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(`'${id}'`)) {
+      n.classList.add('active');
+    }
+  });
+
+  document.querySelectorAll('.profile-dropdown, .notif-dropdown').forEach(d => d.classList.remove('show'));
+
+  if (id === 'analytics')   { setTimeout(initAnalyticsCharts, 100); }
+  if (id === 'cost-reports') { setTimeout(initCostTrend, 100); }
+}
+
+// ===== ACCESS DENIED TOAST =====
+function showAccessDenied(sectionId) {
+  // Remove existing toast
+  const old = document.getElementById('rbac-toast');
+  if (old) old.remove();
+
+  const toast = document.createElement('div');
+  toast.id = 'rbac-toast';
+  toast.style.cssText = `
+    position:fixed;bottom:28px;right:28px;z-index:9999;
+    background:#1F2937;color:#fff;padding:14px 20px;border-radius:10px;
+    display:flex;align-items:center;gap:12px;font-size:0.83rem;font-weight:500;
+    box-shadow:0 8px 32px rgba(0,0,0,0.25);animation:slideToast 0.3s ease;
+  `;
+  toast.innerHTML = `<i class="fas fa-lock" style="color:#EF4444;font-size:1rem"></i> <span>Access restricted. Your role does not have permission to view this module.</span>`;
+  document.body.appendChild(toast);
+
+  // Add keyframe if not present
+  if (!document.getElementById('toast-style')) {
+    const s = document.createElement('style');
+    s.id = 'toast-style';
+    s.textContent = `@keyframes slideToast{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}`;
+    document.head.appendChild(s);
+  }
+
+  setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3500);
+}
+
+// ===== OPEN ADD PROJECT (with permission check) =====
+function openAddProject() {
+  if (currentUser && !ROLE_PERMISSIONS[currentUser.role].add_project) {
+    showAccessDenied('add-project');
+    return;
+  }
+  document.getElementById('modal-project').classList.add('show');
+}
+
+// ===== SIDEBAR TOGGLE =====
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('collapsed');
+}
+
+// ===== DROPDOWNS =====
+function toggleProfile() {
+  document.getElementById('profile-dropdown').classList.toggle('show');
+  document.getElementById('notif-dropdown').classList.remove('show');
+}
+function toggleNotif() {
+  document.getElementById('notif-dropdown').classList.toggle('show');
+  document.getElementById('profile-dropdown').classList.remove('show');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.notif-pos') && !e.target.closest('.profile-btn')) {
+    document.querySelectorAll('.profile-dropdown, .notif-dropdown').forEach(d => d.classList.remove('show'));
+  }
+  if (!e.target.closest('.modal-overlay')) return;
+  if (e.target.classList.contains('modal-overlay')) {
+    e.target.classList.remove('show');
+  }
+});
+
+// ===== SETTINGS TABS =====
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['tab-company','tab-prefs','tab-security'].forEach(id => {
+    document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+  });
+}
+
+// ===== CHARTS =====
+let chartsInit = false;
+function initCharts() {
+  if (chartsInit) return;
+  chartsInit = true;
+
+  // Project Progress Chart
+  new Chart(document.getElementById('progressChart'), {
+    type: 'bar',
+    data: {
+      labels: ['PRJ-001','PRJ-002','PRJ-003','PRJ-004','PRJ-005','PRJ-006','PRJ-007','PRJ-008'],
+      datasets: [{
+        label: 'Completion %',
+        data: [72, 45, 58, 100, 30, 0, 65, 40],
+        backgroundColor: ['#00B4D8','#F59E0B','#00B4D8','#10B981','#00B4D8','#94A3B8','#00B4D8','#EF4444'],
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { max: 100, ticks: { callback: v => v + '%', font: { family: 'Poppins', size: 10 } }, grid: { color: '#F1F5F9' } },
+        x: { ticks: { font: { family: 'Poppins', size: 10 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  // Cost Distribution Donut
+  new Chart(document.getElementById('costChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Materials','Labor','Equipment','Overhead','Contingency'],
+      datasets: [{
+        data: [45, 30, 12, 8, 5],
+        backgroundColor: ['#00B4D8','#14213D','#F59E0B','#10B981','#8B5CF6'],
+        borderWidth: 0,
+        spacing: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Poppins', size: 10 }, padding: 12 } }
+      },
+      cutout: '65%',
+    }
+  });
+
+  // Activity Status Chart
+  new Chart(document.getElementById('activityChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Completed','Ongoing','Delayed','Not Started'],
+      datasets: [{
+        data: [4, 3, 2, 7],
+        backgroundColor: ['#10B981','#00B4D8','#EF4444','#94A3B8'],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'right', labels: { font: { family: 'Poppins', size: 10 }, padding: 8 } } },
+      cutout: '60%',
+    }
+  });
+}
+
+let analyticsInit = false;
+function initAnalyticsCharts() {
+  if (analyticsInit) return;
+  analyticsInit = true;
+
+  new Chart(document.getElementById('analyticsBar'), {
+    type: 'bar',
+    data: {
+      labels: ['PRJ-001','PRJ-002','PRJ-003','PRJ-004','PRJ-005','PRJ-007','PRJ-008'],
+      datasets: [
+        { label: 'Budget (M₱)', data: [12.5, 8.2, 15.8, 5.4, 3.7, 4.5, 6.3], backgroundColor: 'rgba(0,180,216,0.2)', borderColor: '#00B4D8', borderWidth: 2, borderRadius: 4 },
+        { label: 'Spent (M₱)', data: [8.9, 3.69, 9.16, 5.4, 1.11, 2.93, 2.52], backgroundColor: 'rgba(20,33,61,0.7)', borderRadius: 4 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { font: { family: 'Poppins', size: 10 } } } },
+      scales: {
+        y: { ticks: { font: { family: 'Poppins', size: 10 } }, grid: { color: '#F1F5F9' } },
+        x: { ticks: { font: { family: 'Poppins', size: 10 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('analyticsPie'), {
+    type: 'pie',
+    data: {
+      labels: ['Engineering','Administration','Finance','Operations'],
+      datasets: [{
+        data: [55, 20, 12, 13],
+        backgroundColor: ['#00B4D8','#14213D','#10B981','#F59E0B'],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: { family: 'Poppins', size: 10 }, padding: 10 } } }
+    }
+  });
+
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May'],
+      datasets: [
+        { label: 'Workforce', data: [85, 98, 112, 130, 127], borderColor: '#00B4D8', backgroundColor: 'rgba(0,180,216,0.1)', fill: true, tension: 0.4, pointBackgroundColor: '#00B4D8' },
+        { label: 'Budget Spent (×100k₱)', data: [42, 85, 148, 238, 283], borderColor: '#14213D', backgroundColor: 'rgba(20,33,61,0.08)', fill: true, tension: 0.4, pointBackgroundColor: '#14213D' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { font: { family: 'Poppins', size: 10 } } } },
+      scales: {
+        y: { ticks: { font: { family: 'Poppins', size: 10 } }, grid: { color: '#F1F5F9' } },
+        x: { ticks: { font: { family: 'Poppins', size: 10 } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+let costInit = false;
+function initCostTrend() {
+  if (costInit) return; costInit = true;
+  new Chart(document.getElementById('costTrendChart'), {
+    type: 'line',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May'],
+      datasets: [{
+        label: 'Monthly Cost (₱M)',
+        data: [4.2, 8.5, 6.3, 7.1, 2.1],
+        borderColor: '#00B4D8', backgroundColor: 'rgba(0,180,216,0.15)',
+        fill: true, tension: 0.4, pointBackgroundColor: '#00B4D8', pointRadius: 5,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { ticks: { font: { family: 'Poppins', size: 10 }, callback: v => '₱'+v+'M' }, grid: { color: '#F1F5F9' } },
+        x: { ticks: { font: { family: 'Poppins', size: 10 } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ===== GANTT CHART =====
+function buildGantt() {
+  const tasks = [
+    { name: 'Site Preparation', start: 0, duration: 10, status: 'completed', progress: 100 },
+    { name: 'Excavation', start: 11, duration: 15, status: 'completed', progress: 100 },
+    { name: 'Foundation Works', start: 27, duration: 22, status: 'completed', progress: 100 },
+    { name: 'Column Construction', start: 50, duration: 45, status: 'ongoing', progress: 80 },
+    { name: 'Slab Works', start: 96, duration: 39, status: 'delayed', progress: 40 },
+    { name: 'Masonry', start: 136, duration: 29, status: 'not-started', progress: 0 },
+    { name: 'Roofing', start: 166, duration: 19, status: 'not-started', progress: 0 },
+    { name: 'Electrical & Plumbing', start: 181, duration: 21, status: 'not-started', progress: 0 },
+    { name: 'Finishing Works', start: 203, duration: 24, status: 'not-started', progress: 0 },
+  ];
+
+  const totalDays = 228;
+  const weeks = Math.ceil(totalDays / 7);
+  const taskColW = 180;
+  const dayW = 22; // px per day
+  const containerW = taskColW + totalDays * dayW;
+
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+  const monthDays = [31,28,31,30,31,30,31,31];
+
+  let headerHTML = `<div class="gantt-header" style="grid-template-columns:${taskColW}px repeat(${totalDays},${dayW}px);min-width:${containerW}px">`;
+  headerHTML += `<div class="gantt-week-header" style="border-right:1px solid var(--border)">Activity</div>`;
+
+  let dayCount = 0;
+  months.forEach((m, mi) => {
+    const days = Math.min(monthDays[mi], totalDays - dayCount);
+    if (days <= 0) return;
+    headerHTML += `<div class="gantt-week-header" style="grid-column:span ${days};border-right:1px solid var(--border);background:#E8F4F8;color:var(--primary)">${m} 2026</div>`;
+    dayCount += days;
+  });
+  headerHTML += '</div>';
+
+  let rowsHTML = '';
+  tasks.forEach(t => {
+    const leftPx = t.start * dayW;
+    const widthPx = t.duration * dayW;
+    rowsHTML += `<div class="gantt-row" style="grid-template-columns:${taskColW}px 1fr;min-width:${containerW}px">`;
+    rowsHTML += `<div class="gantt-task-col"><i class="fas fa-grip-lines" style="color:var(--text-light);font-size:0.7rem"></i>${t.name}</div>`;
+    rowsHTML += `<div class="gantt-bar-col" style="position:relative;overflow:hidden">`;
+    // background grid lines
+    for (let d = 0; d < totalDays; d += 7) {
+      rowsHTML += `<div style="position:absolute;left:${d*dayW}px;top:0;bottom:0;width:1px;background:rgba(0,0,0,0.04)"></div>`;
+    }
+    rowsHTML += `<div class="gantt-bar ${t.status}" style="left:${leftPx}px;width:${widthPx}px" title="${t.name} (${t.progress}%)">`;
+    if (widthPx > 50) rowsHTML += `${t.progress}%`;
+    // inner progress bar
+    rowsHTML += `<div style="position:absolute;left:0;top:0;bottom:0;width:${t.progress}%;background:rgba(255,255,255,0.25);border-radius:4px"></div>`;
+    rowsHTML += `</div></div></div>`;
+  });
+
+  document.getElementById('gantt-chart').innerHTML = headerHTML + rowsHTML;
+}
+
+// ===== ENTER KEY LOGIN =====
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('login-page').style.display !== 'none') doLogin();
+});
+</script>
+</body>
+</html>
